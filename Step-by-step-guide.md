@@ -33,8 +33,7 @@
    * Gems (optional)
 
    The Enemy constructor function has already been created in `app.js`. 
-   To start with, it also has one property (sprite) that renders the enemy image on the canvas.
-   The **this ** keyword refers to the Enemy variable.
+   To start with, it also has one property (sprite) that renders the enemy image on the canvas (**This** keyword refers to the Enemy variable).
    ```
    var Enemy = function() {
       this.sprite = 'images/enemy-bug.png';
@@ -46,7 +45,7 @@
   * if x > 0 the object moves to the right
   * if y > 0 the object moves down the canvas
 
-  These co-ordinates are set as parameters for the Enemy function.
+  These co-ordinates are the parameters for the Enemy function.
 
   ```
    var Enemy = function(x, y) {
