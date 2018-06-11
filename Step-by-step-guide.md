@@ -33,7 +33,8 @@
    * Gems (optional)
 
    The Enemy constructor function has already been created in `app.js`. 
-   To start with, it also has one property (sprite) that renders the enemy image on the canvas (**This** keyword refers to the Enemy variable).
+   To start with, it also has one property that renders the enemy image on the canvas.
+   NOTE: **This** keyword refers to the Enemy object.
    ```
    var Enemy = function() {
       this.sprite = 'images/enemy-bug.png';
