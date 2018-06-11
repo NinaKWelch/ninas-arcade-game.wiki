@@ -41,8 +41,9 @@
       this.sprite = 'images/enemy-bug.png';
    };
    ```
-  To place the enemy on the canvas we need to set its x and y coordinates. 
-  The co-ordinates start form the top left of the canvas where (x, y) = (0, 0). 
+  To place the enemy on the canvas we need to set its x and y coordinates.
+ 
+  The coordinates start form the top left of the canvas where (x, y) = (0, 0). 
 
   * if x > 0 the object moves to the right
   * if y > 0 the object moves down the canvas
