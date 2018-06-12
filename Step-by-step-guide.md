@@ -77,13 +77,13 @@
    ```
  
    To make the enemies move across the canvas at different speeds, we need to add a random speed parameter to the 
-   Enemy constructor function.
+   Enemy constructor function. This can be done using [`Math.random()`](https://www.w3schools.com/Jsref/jsref_random.asp)
 
    ```
    var Enemy = function(x, y) {
       this.x = x;
       this.y = y;
-      this.speed = Math.floor(Math.random()/2 * 600);
+      this.speed = Math.floor((Math.random() * 1000) + 1);
       this.sprite = 'images/enemy-bug.png';
    };
    ``` 
