@@ -29,7 +29,7 @@
 
    The Arcade Game has 2-3 types of objects
    * Enemies
-   * Player
+   * Player(s)
    * Gems (optional)
 
    ### The Enemy Object
@@ -77,8 +77,8 @@
    var allEnemies = [enemy1, enemy2, enemy3];
    ```
  
-   To make the enemies move across the canvas at different speeds, we need to add a random speed parameter to the 
-   Enemy constructor function. This can be done using [`Math.random()`](https://www.w3schools.com/Jsref/jsref_random.asp)
+   To make the enemies move across the canvas at different speeds, we need to add a speed property to the 
+   Enemy constructor function and set it to random. This can be done using [`Math.random()`](https://www.w3schools.com/Jsref/jsref_random.asp)
 
    ```
    var Enemy = function(x, y) {
