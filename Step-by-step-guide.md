@@ -1,4 +1,4 @@
-### 1. Create the Canvas
+## 1. Create the Canvas
 
    For this project the canvas element has already been created in the `engine.js` file. 
 
@@ -13,7 +13,7 @@
    var cxt = canvas.getContext('2d'),
    ```
 
-   To see the canvas, set its dimensions and append the canvas to the `index.html` document.
+   The canvas dimensions have also been set and the canvas has been appended to the `index.html` document.
 
    ```
    canvas.width = 505;
@@ -21,17 +21,18 @@
    doc.body.appendChild(canvas);
    ```
 
-### 2. Include Images
+## 2. Include Images
 
    The `resources.js` will load all images for the game and cache them for faster loading.
 
-### 3. Game Objects
+## 3. Game Objects
 
-   The Arcade Game has 3 types of objects
-   * Players
+   The Arcade Game has 2-3 types of objects
    * Enemies
+   * Player
    * Gems (optional)
 
+   ### The Enemy Object
    The Enemy constructor function has already been created in `app.js`. 
    To start with, it also has one property that renders the enemy image on the canvas.
 
