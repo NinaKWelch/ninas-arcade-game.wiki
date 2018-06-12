@@ -68,8 +68,8 @@
    var enemy3 = new Enemy(0, 226);
 
    ```
-   To loop through and render all the enemy objects (see `function renderEntities() {...}` in `engine.js`), 
-   place them in an array called `allEnemies`
+   Next, we are asked to place all enemy objects in an array called `allEnemies`. 
+   This is so that `renderEntities()` function can render all the enemy objects on the canvas (see `engine.js`). 
 
    ```
    // Place all enemy objects in an array called allEnemies
