@@ -35,7 +35,7 @@
    The Enemy constructor function has already been created in `app.js`. 
    To start with, it also has one property that renders the enemy image on the canvas.
 
-   NOTE: **This** keyword refers to the Enemy object (functions are first-class objects).
+   NOTE: **This** keyword refers to the Enemy constructor function (functions are first-class objects).
    ```
    var Enemy = function() {
       this.sprite = 'images/enemy-bug.png';
@@ -57,8 +57,38 @@
       this.sprite = 'images/enemy-bug.png';
    };
    ```
-
    
+   Now that we have a constructor function for the Enemy, we can instantiate more enemy objects using the **new** 
+   operator.
+
+   ```
+   // Now instantiate your objects.
+   var enemy1 = new Enemy(0, 60);
+   var enemy2 = new Enemy(0, 143);
+   var enemy3 = new Enemy(0, 226);
+
+   ```
+   To loop through and render all the enemy objects (see `function renderEntities() {...}` in `engine.js`), 
+   place them in an array called `allEnemies`
+
+   ```
+   // Place all enemy objects in an array called allEnemies
+   var allEnemies = [enemy1, enemy2, enemy3];
+   ```
+ 
+   To make the enemies move across the canvas at different speeds, we need to add a random speed parameter to the 
+   Enemy constructor function.
+
+   ```
+   var Enemy = function(x, y) {
+      this.x = x;
+      this.y = y;
+      this.speed = Math.floor(Math.random()/2 * 600);
+      this.sprite = 'images/enemy-bug.png';
+   };
+   ``` 
+ 
+ 
 
    
 
