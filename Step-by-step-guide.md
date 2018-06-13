@@ -109,7 +109,7 @@
    };
    ```
    
-   This is our Player constructor function and we can use it to instantiate our player object using the **new** 
+   This is our Player constructor function and we can use it to instantiate our Player object using the **new** 
    operator.
 
    ```
@@ -120,7 +120,6 @@
 
 ## 4. Movement
 
- Player prototype function 
    To make the enemies move across the canvas at different speeds, we need to add a speed property to the 
    Enemy constructor function and set it to random. This can be done using [`Math.random()`](https://www.w3schools.com/Jsref/jsref_random.asp)
 
