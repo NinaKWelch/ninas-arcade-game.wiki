@@ -37,11 +37,13 @@
    To start with, it also has one property that renders the enemy image on the canvas.
 
    NOTE: **This** keyword refers to the Enemy constructor function (functions are first-class objects).
+
    ```
    var Enemy = function() {
       this.sprite = 'images/enemy-bug.png';
    };
    ```
+  
   To place the enemy on the canvas we need to set its x and y coordinates.
  
   The coordinates start form the top left of the canvas where (x, y) = (0, 0). 
@@ -69,6 +71,7 @@
    var enemy3 = new Enemy(0, 226);
 
    ```
+   
    Next, we are asked to place all enemy objects in an array called `allEnemies`. 
    This is so that `renderEntities()` function can render all the enemy objects on the canvas (see `engine.js`). 
 
@@ -77,6 +80,35 @@
    var allEnemies = [enemy1, enemy2, enemy3];
    ```
  
+   ## The Player Object
+   Now that we know how the Enemy class was created we can create the Player class.
+
+   ```
+   // Now write your own player class
+   var Player = function(x, y) {
+      this.x = x;
+      this.y = y;
+      this.sprite = 'images/char-boy.png';
+   };
+   ```
+
+   Just like the Enemy class, the Player class requires an `update()` and `render()` method.
+
+   ```
+   // This class requires an update() and render()
+   var Player = function(x, y) {
+      this.x = x;
+      this.y = y;
+      this.sprite = 'images/char-boy.png';
+      this.update = function() {
+         // code
+      }
+      this.render = function() {
+         ctx.drawImage(Resources.get(this.sprite), this.x, this.y);
+      }
+   };
+   ```
+
    To make the enemies move across the canvas at different speeds, we need to add a speed property to the 
    Enemy constructor function and set it to random. This can be done using [`Math.random()`](https://www.w3schools.com/Jsref/jsref_random.asp)
 
