@@ -25,7 +25,7 @@
 
    The `resources.js` will load all images for the game and cache them for faster loading.
 
-## 3. Game Objects
+## 3. Instantiate Game Objects
 
    The Arcade Game has 2-3 types of objects
    * Enemies
@@ -95,7 +95,7 @@
    Just like the Enemy class, the Player class requires an `update()` and `render()` method.
 
    ```
-   // This class requires an update() and render()
+   // This class requires an update() and render() method.
    var Player = function(x, y) {
       this.x = x;
       this.y = y;
