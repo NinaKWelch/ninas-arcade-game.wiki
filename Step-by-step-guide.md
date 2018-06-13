@@ -102,10 +102,10 @@
       this.sprite = 'images/char-boy.png';
       this.update = function() {
          // code
-      }
+      };
       this.render = function() {
          ctx.drawImage(Resources.get(this.sprite), this.x, this.y);
-      }
+      };
    };
    ```
    
@@ -125,7 +125,48 @@
 
 ***
 
-## 4. Movement
+## 4. Player input
+   In this game, the enemies move form left to right at random speeds and the movement of the player is controlled by the **up**, **down**, **left** and **right keys** on the keyboard.
+
+
+   We have already been given the event listener for the keys in the `app.js`.
+
+   ```
+   // This listens for key presses and sends the keys to your
+   // Player.handleInput() method. You don't need to modify this.
+   document.addEventListener('keyup', function(e) {
+      var allowedKeys = {
+         37: 'left',
+         38: 'up',
+         39: 'right',
+         40: 'down'
+      };
+
+      player.handleInput(allowedKeys[e.keyCode]);
+   });
+   ```
+
+   Next, we have to add the `handleInput()` method to our player object, so that when we press the keys, the player will move accordingly. We will use the `keyCode` as our parameter. 
+
+  It is also important to remember, that the player can only move inside the canvas, not outside of it.
+
+   ```
+   // This class requires a handleInput() method.
+   var Player = function(x, y) {
+      ...
+       this.handleInput = function(keyCode) {
+          if(keyCode === 'left' && player.x > 0) {
+             player.x -=100;
+          } else if(keyCode === 'up' && player.y > 0) {
+             player.y -=83;
+          } else if(keyCode === 'right' && player.x < 400) {
+             player.x +=100
+          } else if(keyCode === 'down' && player.y < 400) {
+             player.y += 83;
+          }
+       }
+   };
+   ```
 
    To make the enemies move across the canvas at different speeds, we need to add a speed property to the 
    Enemy constructor function and set it to random. This can be done using [`Math.random()`](https://www.w3schools.com/Jsref/jsref_random.asp)
