@@ -92,7 +92,7 @@
    };
    ```
 
-   Just like the Enemy class, the Player class requires an `update()` and `render()` method.
+   Just like the Enemy class, the Player class requires an `update()` and `render()` method to create the Game Loop.
 
    ```
    // This class requires an update() and render() method.
