@@ -80,7 +80,7 @@
    var allEnemies = [enemy1, enemy2, enemy3];
    ```
  
-   ## The Player Object
+   ### The Player Object
    Now that we know how the Enemy class was created we can create the Player class.
 
    ```
@@ -108,7 +108,19 @@
       }
    };
    ```
+   
+   This is our Player constructor function and we can use it to instantiate our player object using the **new** 
+   operator.
 
+   ```
+   // Place the player object in a variable called player
+   var player = new Player(200, 400);
+   ```
+
+
+## 4. Movement
+
+ Player prototype function 
    To make the enemies move across the canvas at different speeds, we need to add a speed property to the 
    Enemy constructor function and set it to random. This can be done using [`Math.random()`](https://www.w3schools.com/Jsref/jsref_random.asp)
 
