@@ -116,7 +116,14 @@
    // Place the player object in a variable called player
    var player = new Player(200, 400);
    ```
+   
+***
 
+   At this point, this is the screen you should see, when you open the `index.html` on your browser:
+
+   ![](http://res.cloudinary.com/ninaw/image/upload/v1528906690/arcade_game_001_fshzeh.png)
+
+***
 
 ## 4. Movement
 
