@@ -1,4 +1,4 @@
-## 1. Create the Canvas
+## 1. Game Canvas
 
    For this project the canvas element has already been created in the `engine.js` file. 
 
@@ -21,13 +21,13 @@
    doc.body.appendChild(canvas);
    ```
 
-## 2. Include Images
+## 2. Game Images
 
    The `resources.js` will load all images for the game and cache them for faster loading.
 
-## 3. Creating Game Objects
+## 3. Game Objects
 
-   The Arcade Game has 2-3 types of objects
+   The Arcade Game has 2 or 3 types of objects
    * Enemies
    * Player(s)
    * Gems (optional)
@@ -125,11 +125,12 @@
 
 ***
 
-## 4. Player Input
-   In this game, the enemies move form left to right at random speeds and the movement of the player is controlled by the **up**, **down**, **left** and **right keys** on the keyboard.
+## 4. Game Loop
+   In this game, the movement of the player is controlled by keyboard keys and the enemies move form left to right at random speeds. The player wins the game by reaching to the top or looses the game, if he collides with the enemy.
 
+   ### Player Input
 
-   We have already been given the event listener for the keys in the `app.js`.
+   We have already been given the event listener for the **up**, **down**, **left** and **right** keys in the `app.js`.
 
    ```
    // This listens for key presses and sends the keys to your
@@ -168,7 +169,9 @@
    };
    ```
 
-   To make the enemies move across the canvas at different speeds, we need to add a speed property to the 
+  ### Enemy Speed
+
+  To make the enemies move across the canvas at different speeds, we need to add a speed property to the 
    Enemy constructor function and set it to random. This can be done using [`Math.random()`](https://www.w3schools.com/Jsref/jsref_random.asp)
 
    ```
@@ -179,8 +182,19 @@
       this.sprite = 'images/enemy-bug.png';
    };
    ``` 
- 
- 
+
+   Then we need to multiply any movement by the `dt` parameter in the `Enemy.prototype.update()` method.
+
+   ```
+   // Update the enemy's position
+   // Parameter: dt, a time delta between ticks
+   Enemy.prototype.update = function(dt) {
+      // You should multiply any movement by the dt parameter
+      // which will ensure the game runs at the same speed for
+      // all computers.
+      this.x += this.speed * dt;
+   };
+   ```
 
    
 
