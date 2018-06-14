@@ -25,7 +25,7 @@
 
    The `resources.js` will load all images for the game and cache them for faster loading.
 
-## 3. Instantiate Game Objects
+## 3. Creating Game Objects
 
    The Arcade Game has 2-3 types of objects
    * Enemies
@@ -81,7 +81,7 @@
    ```
  
    ### The Player Object
-   Now that we know how the Enemy class was created we can create the Player class.
+   Now that we know how the Enemy constructor function was created we can create one for the Player too.
 
    ```
    // Now write your own player class
@@ -92,7 +92,7 @@
    };
    ```
 
-   Just like the Enemy class, the Player class requires an `update()` and `render()` method to create the Game Loop.
+   Just like the Enemy object, the Player object requires an `update()` and `render()` method to create the Game Loop.
 
    ```
    // This class requires an update() and render() method.
@@ -125,7 +125,7 @@
 
 ***
 
-## 4. Player input
+## 4. Player Input
    In this game, the enemies move form left to right at random speeds and the movement of the player is controlled by the **up**, **down**, **left** and **right keys** on the keyboard.
 
 
@@ -146,9 +146,9 @@
    });
    ```
 
-   Next, we have to add the `handleInput()` method to our player object, so that when we press the keys, the player will move accordingly. We will use the `keyCode` as our parameter. 
+   Next, we have to add the `handleInput()` method to our player object, so that when we press the keys, the player will move accordingly. We will use the `keyCode` as our function parameter. 
 
-  It is also important to remember, that the player can only move inside the canvas, not outside of it.
+  It is also important to remember, that the player should not step outside of the canvas.
 
    ```
    // This class requires a handleInput() method.
