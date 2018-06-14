@@ -171,8 +171,9 @@
 
   ### Enemy Speed
 
-  To make the enemies move across the canvas at different speeds, we need to add a speed property to the 
-   Enemy constructor function and set it to random. This can be done using [`Math.random()`](https://www.w3schools.com/Jsref/jsref_random.asp)
+  To make the enemies move across the canvas at different speeds, the `Enemy.prototype.update()` method needs to update each enemy position differently. This can be done by increasing the value of `x` (x moves the object from left to right) by a random number. 
+
+   First, add a speed property to the Enemy object using [`Math.random()`](https://www.w3schools.com/Jsref/jsref_random.asp).
 
    ```
    var Enemy = function(x, y) {
@@ -183,7 +184,9 @@
    };
    ``` 
 
-   Then we need to multiply any movement by the `dt` parameter in the `Enemy.prototype.update()` method.
+   Then add a new value to `this.x` in the `Enemy.prototype.update()` method. For consistency, we are also asked to multiply any movement by the `dt` parameter (a time delta between ticks) defined by the `main()` loop in `engine.js`. 
+
+   We also have to create a 'loop' for the enemies, so that they move in and out of the canvas in a continuous cycle. 
 
    ```
    // Update the enemy's position
@@ -193,8 +196,21 @@
       // which will ensure the game runs at the same speed for
       // all computers.
       this.x += this.speed * dt;
+      // keep enemy moving across the canvas
+      if(this.x > 505) {
+         this.x = -100;
+      }
    };
    ```
 
-   
+   Now is also a good time to change the starting positions of the enemy objects outside of the canvas.
+
+   ```
+   // Instantiate the objects
+   var enemy1 = new Enemy(-100, 60);
+   var enemy2 = new Enemy(-100, 143);
+   var enemy3 = new Enemy(-100, 226);
+   ```
+
+   ### Collision detection
 
