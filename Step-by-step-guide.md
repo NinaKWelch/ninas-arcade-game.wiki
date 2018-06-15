@@ -121,7 +121,7 @@
 
    At this point, this is the screen you should see, when you open the `index.html` on your browser:
 
-   ![](http://res.cloudinary.com/ninaw/image/upload/v1528906690/arcade_game_001_fshzeh.png)
+   ![](http://res.cloudinary.com/ninaw/image/upload/v1529068637/arcade_game_1_t4h1qv.png)
 
 ***
 
@@ -266,4 +266,12 @@
       checkCollisions();
    }
    ```
+
+***
+
+![](http://res.cloudinary.com/ninaw/image/upload/v1529068635/arcade_game_2_nyplsk.png)
+![](http://res.cloudinary.com/ninaw/image/upload/v1529068634/arcade_game_3_yxbu7i.png)
+
+
+***
 
