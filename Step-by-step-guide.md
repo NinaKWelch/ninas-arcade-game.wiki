@@ -281,3 +281,60 @@ This is how the game ends, if the player and an enemy collide.
 
 ***
 
+   ## Adding lives
+
+   In most games the player can try reaching the goal a few times before the game ends. 
+   To do this, we can add a new variable and give it a value that represents maximum number of new tries. 
+
+   ```
+   var lives = 5;
+   ```
+   Then we need to add a function that resets the canvas as long as there a lives left. 
+
+   ```
+   function replay() {
+      //starting position for player
+      player.x = 203
+      player.y = 392;
+
+      //starting position for enemies
+      enemy1.x = -100;
+      enemy1.y = 60;
+      enemy2.x = -100;
+      enemy2.y = 143;
+      enemy3.x = -100;
+      enemy3.y = 226;
+   }
+
+   
+   ```
+ 
+   Next, we need to add this new functionality to the `checkCollisions()` function.
+
+
+   ```
+   // Check if the player and an enemy collide before player reaches the top
+   function checkCollisions() {
+      // loop enemies array
+      for(var i = 0; i < allEnemies.length; i++) {
+         var enemy = allEnemies[i];
+
+         // check if the player and an enemy collide
+         if(enemy.y === player.y && enemy.x > (player.x - 50) && enemy.x < (player.x + 50)) {
+
+            // end game if there are no more lives left
+            if(!lives) {
+                alert('Game over!');
+                document.location.reload();
+            } else {
+                // reduce lives if any and replay the game
+                lives--;
+                replay();
+            }
+         } else if(player.y < 0) {
+            // end game if the player reaches the top without colliding
+            alert('You won!');
+         }
+      }
+   }
+   ```
