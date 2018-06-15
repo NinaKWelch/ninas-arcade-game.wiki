@@ -242,17 +242,8 @@ Now, both the player and enemies are moving.
       // checkCollisions();
    }
    ```
-    
-   First, let's decide what happens after the collision with a new `endGame()` function.
 
-   ```
-   // End the game when player and an enemy collide
-   function endGame() {
-      alert('Game Over!');
-   }
-   ```
-
-   Then, create the `checkCollisions()` function in the `app.js`
+   First, create the `checkCollisions()` function in the `app.js`
 
    ```
    // Check if any enemy is close to the player position
@@ -261,13 +252,13 @@ Now, both the player and enemies are moving.
       for(var i = 0; i < allEnemies.length; i++) {
          var enemy = allEnemies[i];
          if(enemy.y === player.y && enemy.x > (player.x - 50) && enemy.x < (player.x + 50)) {
-            endGame();
+            alert('Game over!;
          }
       }
    }
    ```
 
-   Lastly, activate the `checkCollisions();` in `engine.js`.
+   Next, activate the `checkCollisions();` in `engine.js`.
 
    ```
    function update(dt) {
