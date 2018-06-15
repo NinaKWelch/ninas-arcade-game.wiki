@@ -114,7 +114,7 @@
 
    ```
    // Place the player object in a variable called player
-   var player = new Player(200, 400);
+   var player = new Player(202, 392);
    ```
    
 ***
@@ -156,7 +156,7 @@
    var Player = function(x, y) {
       ...
        this.handleInput = function(keyCode) {
-          if(keyCode === 'left' && player.x > 0) {
+          if(keyCode === 'left' && player.x > 100) {
              player.x -=100;
           } else if(keyCode === 'up' && player.y > 0) {
              player.y -=83;
@@ -213,4 +213,57 @@
    ```
 
    ### Collision detection
+
+   Each time the game loop updates the canvas, everything is redrawn. If the player position is the same as one of the enemies, there is a collision and the game ends. 
+
+   Collision detection could be added to the entities themselves or in a separate `checkCollisions()` function as explainend in the `engine.js` file.
+
+   ```
+   /* This function is called by main (our game loop) and itself calls all
+   * of the functions which may need to update entity's data. Based on how
+   * you implement your collision detection (when two entities occupy the
+   * same space, for instance when your character should die), you may find
+   * the need to add an additional function call here. For now, we've left
+   * it commented out - you may or may not want to implement this
+   * functionality this way (you could just implement collision detection
+   * on the entities themselves within your app.js file).
+   */
+   function update(dt) {
+      updateEntities(dt);
+      // checkCollisions();
+   }
+   ```
+    
+   First, let's decide what happens after the collision with a new `endGame()` function.
+
+   ```
+   // End the game when player and an enemy collide
+   function endGame() {
+      alert('Game Over!');
+   }
+   ```
+
+   Then, create the `checkCollisions()` function in the `app.js`
+
+   ```
+   // Check if any enemy is close to the player position
+   function checkCollisions() {
+      // loop enemies array and check the position
+      for(var i = 0; i < allEnemies.length; i++) {
+         var enemy = allEnemies[i];
+         if(enemy.y === player.y && enemy.x > (player.x - 50) && enemy.x < (player.x + 50)) {
+            endGame();
+         }
+      }
+   }
+   ```
+
+   Lastly, activate the `checkCollisions();` in `engine.js`.
+
+   ```
+   function update(dt) {
+      updateEntities(dt);
+      checkCollisions();
+   }
+   ```
 
