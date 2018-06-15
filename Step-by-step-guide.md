@@ -212,6 +212,15 @@
    var enemy3 = new Enemy(-100, 226);
    ```
 
+***
+
+Now, both the player and enemies are moving.
+
+![](http://res.cloudinary.com/ninaw/image/upload/v1529068635/arcade_game_2_nyplsk.png)
+
+***
+
+
    ### Collision detection
 
    Each time the game loop updates the canvas, everything is redrawn. If the player position is the same as one of the enemies, there is a collision and the game ends. 
@@ -269,9 +278,9 @@
 
 ***
 
-![](http://res.cloudinary.com/ninaw/image/upload/v1529068635/arcade_game_2_nyplsk.png)
-![](http://res.cloudinary.com/ninaw/image/upload/v1529068634/arcade_game_3_yxbu7i.png)
+This is how the game ends.
 
+![](http://res.cloudinary.com/ninaw/image/upload/v1529068634/arcade_game_3_yxbu7i.png)
 
 ***
 
