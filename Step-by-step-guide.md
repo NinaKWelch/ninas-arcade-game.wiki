@@ -243,19 +243,25 @@ Now, both the player and enemies are moving.
    }
    ```
 
-   First, create the `checkCollisions()` function in the `app.js`
+   First, create the `checkCollisions()` function in the `app.js`.
 
    ```
-   // Check if any enemy is close to the player position
+   // Check if the player and an enemy collide before player reaches the top
    function checkCollisions() {
-      // loop enemies array and check the position
+      // loop enemies array
       for(var i = 0; i < allEnemies.length; i++) {
          var enemy = allEnemies[i];
+
          if(enemy.y === player.y && enemy.x > (player.x - 50) && enemy.x < (player.x + 50)) {
-            alert('Game over!;
+            // end game if the player and enemy positions collide
+            alert('Game over!');
+         } else if(player.y < 0) {
+            // end game if the player reaches the top without colliding
+            alert('You won!');
          }
       }
    }
+
    ```
 
    Next, activate the `checkCollisions();` in `engine.js`.
@@ -269,7 +275,7 @@ Now, both the player and enemies are moving.
 
 ***
 
-This is how the game ends.
+This is how the game ends, if the player and an enemy collide.
 
 ![](http://res.cloudinary.com/ninaw/image/upload/v1529068634/arcade_game_3_yxbu7i.png)
 
