@@ -402,13 +402,17 @@ This is how the game ends, if the player and an enemy collide.
    var Gem = function() {
       // Select a random column
       this.x = Math.floor((Math.random() * 5) + 0) * 101;
+
       // Select a random row (minus 31 to position the gem sprite on the tile)
       this.y = Math.floor((Math.random() * 6) + 0) * 83 - 31;
+
       // Move gems to the left if it is randomly placed over the player's starting position
       if(this.x === 202 && this.y === 384) {
          this.x = 101;
       };
+
       this.sprite = 'images/gem-green.png'; // Default image for gems
+
       // Render method to draw the gems on the canvas
       this.render = function() {
          ctx.drawImage(Resources.get(this.sprite), this.x, this.y);
@@ -421,15 +425,15 @@ This is how the game ends, if the player and an enemy collide.
 
    ```
    // Gems
-   var greengem = new Gem();
-   var bluegem = new Gem();
-   var orangegem = new Gem();
+   var greenGem = new Gem();
+   var blueGem = new Gem();
+   var orangeGem = new Gem();
 
-   bluegem.sprite = 'images/gem-blue.png';
-   orangegem.sprite = 'images/gem-orange.png';
+   blueGem.sprite = 'images/gem-blue.png';
+   orangeGem.sprite = 'images/gem-orange.png';
 
    // Gems array
-   var allGems = [greengem, bluegem, orangegem];
+   var allGems = [greenGem, blueGem, orangeGem];
    ```
    
    Lastly, we add the gems array to `renderEntities()` function in `engine.js`.
@@ -456,12 +460,100 @@ This is how the game ends, if the player and an enemy collide.
    ```
  
    Now we have some gems on the canvas!
+
 ***
 
 ![](http://res.cloudinary.com/ninaw/image/upload/v1529524155/arcade_game_4_lrwjjd.png)
 
 ***
 
+   Next, we need to decide what happens when player collects a gem. 
 
+   In this game each gems has a different value. The value is counted in tokens and player will be able to buy additional lives with the tokens they have. 
 
-  ## Adding levels
+   First, let's add a div to `index.html` that displays how many lives are left and how many tokens the player has collected.
+
+   ```
+   <body>
+      <div class="score">
+         Lives: <span class="lives">5</span><br>
+	 Tokens: <span class="tokens">0</span>
+      </div>
+      <script src="js/resources.js"></script>
+      <script src="js/app.js"></script>
+      <script src="js/engine.js"></script>
+   </body>
+   ```
+
+   Then we need to add some variables.
+
+   ```
+   // variables
+   var lives = 5;
+   var tokens = 0;
+   ```
+
+  
+
+   Then we can add variables that we can call to change the starter values.
+
+   ```
+   // variables
+   var lives = 5;
+   var tokens = 0;
+
+   var showLives = document.querySelector('.lives');
+   var showTokens = document.querySelector('.tokens');
+   ```
+   
+   Now we are ready to write the code that will check, if the player has collected a gem. This can be added to the `checkCollisions()` function. We also need to change the token counter to match the lives.
+
+   ```
+   // Check if the player and an enemy collide or if palyer has collected a gem
+   function checkCollisions() {
+      // Loop enemies array
+      for(var i = 0; i < allEnemies.length; i++) {
+         var enemy = allEnemies[i];
+
+         // check if the player and an enemy collide
+         if(enemy.y === player.y && enemy.x > (player.x - 50) && enemy.x < (player.x + 50)) {
+
+            // reduce lives
+            lives--;
+            showLives.textContent = lives;
+
+            // end game if there are no more lives left
+            if(!lives) {
+                alert('Game over!');
+            } else {
+                // reset the game
+                startOver();
+            }
+         } else if(player.y < 0) {
+            // end game if the player reaches the top without colliding
+            setTimeout(function() {
+                alert('You won!'); // sets a short delay so that player can reach the top tile
+            }, 200);
+         }
+      }
+      // Loop gems array
+      for(var i = 0; i < allGems.length; i++) {
+         var gem = allGems[i];
+
+         // check if the player picks up a gem
+         if(gem.x === player.x  && gem.y > (player.y - 50) && gem.y < (player.y + 50)) {
+            // Add tokens based on gem type
+            if(gem.sprite === 'images/gem-green.png') {
+               tokens += 500;
+            } else if(gem.sprite === 'images/gem-blue.png') {
+               tokens += 250;
+            } else if(gem.sprite === 'images/gem-orange.png') {
+               tokens += 100;
+            }
+
+            // Remove the gem form the canvas
+            gem.x = undefined;
+         };
+      }
+   }
+   ```
