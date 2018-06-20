@@ -324,7 +324,7 @@ This is how the game ends, if the player and an enemy collide.
    ```
    function replay() {
       //starting position for player
-      player.x = 203
+      player.x = 202;
       player.y = 392;
 
       //starting position for enemies
@@ -344,13 +344,13 @@ This is how the game ends, if the player and an enemy collide.
 
    ```
    // Check if the player and an enemy collide before player reaches the top
-function checkCollisions() {
-    // loop enemies array
-    for(var i = 0; i < allEnemies.length; i++) {
-        var enemy = allEnemies[i];
+   function checkCollisions() {
+      // loop enemies array
+      for(var i = 0; i < allEnemies.length; i++) {
+         var enemy = allEnemies[i];
 
-        // check if the player and an enemy collide
-        if(enemy.y === player.y && enemy.x > (player.x - 50) && enemy.x < (player.x + 50)) {
+         // check if the player and an enemy collide
+         if(enemy.y === player.y && enemy.x > (player.x - 50) && enemy.x < (player.x + 50)) {
 
             // reduce lives
             lives--;
@@ -362,12 +362,12 @@ function checkCollisions() {
                 // reset the game
                 startOver();
             }
-        } else if(player.y < 0) {
+         } else if(player.y < 0) {
             // end game if the player reaches the top without colliding
             setTimeout(function() {
                 alert('You won!'); // sets a short delay so that player can reach the top tile
             }, 200);
-        }
-    }
-}
+         }
+      }
+   }
    ```
