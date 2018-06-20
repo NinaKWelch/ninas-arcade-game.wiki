@@ -455,6 +455,7 @@ This is how the game ends, if the player and an enemy collide.
    }
    ```
  
+   Now we have some gems on the canvas!
 ***
 
 ![](http://res.cloudinary.com/ninaw/image/upload/v1529524155/arcade_game_4_lrwjjd.png)
