@@ -454,6 +454,13 @@ This is how the game ends, if the player and an enemy collide.
       });
    }
    ```
+ 
+***
+
+![](http://res.cloudinary.com/ninaw/image/upload/v1529524155/arcade_game_4_lrwjjd.png)
+
+***
+
 
 
   ## Adding levels
