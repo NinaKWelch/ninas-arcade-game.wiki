@@ -284,8 +284,10 @@ Now, both the player and enemies are moving.
             // end game if the player and enemy positions collide
             alert('Game over!');
          } else if(player.y < 0) {
-            // end game if the player reaches the top without colliding
-            alert('You won!');
+            /// end game if the player reaches the top without colliding
+            setTimeout(function() {
+                alert('You won!'); // sets a short delay so that player can reach the top tile
+            }, 200);
          }
       }
    }
@@ -342,27 +344,30 @@ This is how the game ends, if the player and an enemy collide.
 
    ```
    // Check if the player and an enemy collide before player reaches the top
-   function checkCollisions() {
-      // loop enemies array
-      for(var i = 0; i < allEnemies.length; i++) {
-         var enemy = allEnemies[i];
+function checkCollisions() {
+    // loop enemies array
+    for(var i = 0; i < allEnemies.length; i++) {
+        var enemy = allEnemies[i];
 
-         // check if the player and an enemy collide
-         if(enemy.y === player.y && enemy.x > (player.x - 50) && enemy.x < (player.x + 50)) {
+        // check if the player and an enemy collide
+        if(enemy.y === player.y && enemy.x > (player.x - 50) && enemy.x < (player.x + 50)) {
+
+            // reduce lives
+            lives--;
 
             // end game if there are no more lives left
             if(!lives) {
                 alert('Game over!');
-                document.location.reload();
             } else {
-                // reduce lives if any and replay the game
-                lives--;
-                replay();
+                // reset the game
+                startOver();
             }
-         } else if(player.y < 0) {
+        } else if(player.y < 0) {
             // end game if the player reaches the top without colliding
-            alert('You won!');
-         }
-      }
-   }
+            setTimeout(function() {
+                alert('You won!'); // sets a short delay so that player can reach the top tile
+            }, 200);
+        }
+    }
+}
    ```
