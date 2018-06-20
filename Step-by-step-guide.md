@@ -371,3 +371,48 @@ This is how the game ends, if the player and an enemy collide.
       }
    }
    ```
+
+   ## Adding Gems
+
+   To make the game more interesting the player can collect gems. Gems will be scattered randomly on the canvas. 
+
+   To add gems, we need a constructor function.
+
+   ```
+   // Gem constructor function
+   var Gem = function() {
+      // Select a random column
+      this.x = Math.floor((Math.random() * 5) + 0) * 101;
+      // Select a random row (minus 31 to position the gem sprite on the tile)
+      this.y = Math.floor((Math.random() * 6) + 0) * 83 - 31;
+      // Move gems to the left if it is randomly placed over the player's starting position
+      if(this.x === 202 && this.y === 384) {
+         this.x = 101;
+      };
+      this.sprite = 'images/gem-green.png'; // Default image for gems
+      // Render method to draw the gems on the canvas
+      this.render = function() {
+         ctx.drawImage(Resources.get(this.sprite), this.x, this.y);
+      };
+   };
+
+   ```
+
+   Now we are ready to instantiate more gem objects using the **new** operator and create an array for them.
+
+   ```
+   // Gems
+   var greengem = new Gem();
+   var bluegem = new Gem();
+   var orangegem = new Gem();
+
+   bluegem.sprite = 'images/gem-blue.png';
+   orangegem.sprite = 'images/gem-orange.png';
+
+   // Gems array
+   var allGems = [greengem, bluegem, orangegem];
+   ```
+
+
+
+  ## Adding levels
