@@ -374,9 +374,28 @@ This is how the game ends, if the player and an enemy collide.
 
    ## Adding Gems
 
-   To make the game more interesting the player can collect gems. Gems will be scattered randomly on the canvas. 
+   To make the game more interesting the player can collect gems. Gems will be scattered randomly on the canvas.
 
-   To add gems, we need a constructor function.
+   First, we need to load the image files for gems to the Resources array in `engine.js`.
+
+   ```
+   /* Go ahead and load all of the images we know we're going to need to
+   * draw our game level. Then set init as the callback method, so that when
+   * all of these images are properly loaded our game will start.
+   */
+   Resources.load([
+      'images/stone-block.png',
+      'images/water-block.png',
+      'images/grass-block.png',
+      'images/enemy-bug.png',
+      'images/char-boy.png',
+      'images/gem-blue.png',
+      'images/gem-green.png',
+      'images/gem-orange.png'
+   ]);
+   ```
+
+   To draw gems on the canvas, we need a constructor function with a render method.
 
    ```
    // Gem constructor function
@@ -398,7 +417,7 @@ This is how the game ends, if the player and an enemy collide.
 
    ```
 
-   Now we are ready to instantiate more gem objects using the **new** operator and create an array for them.
+   Now we can add more gem objects and create an array for them.
 
    ```
    // Gems
@@ -412,7 +431,29 @@ This is how the game ends, if the player and an enemy collide.
    // Gems array
    var allGems = [greengem, bluegem, orangegem];
    ```
+   
+   Lastly, we add the gems array to `renderEntities()` function in `engine.js`.
 
+   ```
+   /* This function is called by the render function and is called on each game
+   * tick. Its purpose is to then call the render functions you have defined
+   * on your enemy and player entities within app.js
+   */
+   function renderEntities() {
+      /* Loop through all of the objects within the allEnemies array and call
+      * the render function you have defined.
+      */
+      allEnemies.forEach(function(enemy) {
+         enemy.render();
+      });
+
+      player.render();
+
+      allGems.forEach(function(gem) {
+         gem.render();
+      });
+   }
+   ```
 
 
   ## Adding levels
