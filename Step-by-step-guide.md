@@ -485,16 +485,6 @@ This is how the game ends, if the player and an enemy collide.
    </body>
    ```
 
-   Then we need to add some variables.
-
-   ```
-   // variables
-   var lives = 5;
-   var tokens = 0;
-   ```
-
-  
-
    Then we can add variables that we can call to change the starter values.
 
    ```
