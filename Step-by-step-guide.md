@@ -311,7 +311,7 @@ This is how the game ends, if the player and an enemy collide.
 
 ***
 
-   ## Adding lives
+## 5. Adding lives
 
    In most games the player can try reaching the goal a few times before the game ends. 
    To do this, we can add a new variable and give it a value that represents maximum number of new tries. 
@@ -372,7 +372,7 @@ This is how the game ends, if the player and an enemy collide.
    }
    ```
 
-   ## Adding Gems
+## 6. Adding Gems
 
    To make the game more interesting the player can collect gems. Gems will be scattered randomly on the canvas.
 
