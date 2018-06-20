@@ -549,3 +549,7 @@ This is how the game ends, if the player and an enemy collide.
       }
    }
    ```
+
+***
+
+These are the basics for the Arcade Game without any frills.
