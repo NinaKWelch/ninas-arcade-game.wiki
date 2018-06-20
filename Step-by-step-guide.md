@@ -25,6 +25,13 @@
 
    The `resources.js` will load all images for the game and cache them for faster loading.
 
+   All images have the same dimensions (101 x 171). 
+
+   The canvas is divided into 6 rows and 5 columns (see `render()` function in `engine.js`). Row height is 83px and column width 101px.
+  
+   Note that each block (water, stones & grass) image has a transparent top margin of about 50px, so the top left corner of canvas is actually 50px above the visible blocks. This is important to know when we start positioning and moving the game objects on the canvas. 
+
+
 ## 3. Game Objects
 
    The Arcade Game has 2 or 3 types of objects
@@ -34,7 +41,7 @@
 
    ### The Enemy Object
    The Enemy constructor function has already been created in `app.js`. 
-   To start with, it also has one property that renders the enemy image on the canvas.
+   To start with, it also has one parameter.
 
    NOTE: **This** keyword refers to the Enemy constructor function (functions are first-class objects).
 
@@ -44,14 +51,30 @@
    };
    ```
   
-  To place the enemy on the canvas we need to set its x and y coordinates.
- 
-  The coordinates start form the top left of the canvas where (x, y) = (0, 0). 
+   We also have a render method for the Enemy Object
+
+   ```
+   // Draw the enemy on the screen, required method for game
+   Enemy.prototype.render = function() {
+      ctx.drawImage(Resources.get(this.sprite), this.x, this.y);
+   };
+   ```
+
+ The `drawImage` is asking for 3 parameters: 
+1. the image to draw (this.sprite)
+2. the x coordinate for the image (this.x)
+3. the y coordinate for the image (this.y)
+
+   So, to place the enemy on the canvas we need to set its x and y coordinates.
+
+   The coordinates start form the top left of the canvas where (x, y) = (0, 0).
+
+   Based on this, we can calculate the starting position of the enemies and the player using x and y coordinates. The coordinates start form the top left of the canvas where (x, y) = (0, 0). 
 
   * if x > 0 the object moves to the right
   * if y > 0 the object moves down the canvas
 
-  These coordinates are the parameters for the Enemy object.
+  We can also set these coordinates as parameters for the Enemy constructor function, so that each new enemy object we create, can have it's own coordinates.
 
   ```
    var Enemy = function(x, y) {
@@ -61,8 +84,13 @@
    };
    ```
    
-   Now that we have a constructor function for the Enemy, we can instantiate more enemy objects using the **new** 
-   operator.
+   Now we are ready to instantiate more enemy objects using the **new** operator. 
+  
+  To calculate the enemy1's y coordinate we can try to match its bottom left corner with the bottom left corner of the first stone block from the top. The enemy image has about 15px transparent bottom margin so we have to take that into account. 
+   
+   (50 + 83 + 83) - (171 - 15) = 60
+
+  The next enemy will be 83px lower etc.
 
    ```
    // Now instantiate your objects.
@@ -160,9 +188,9 @@
              player.x -=100;
           } else if(keyCode === 'up' && player.y > 0) {
              player.y -=83;
-          } else if(keyCode === 'right' && player.x < 400) {
+          } else if(keyCode === 'right' && player.x < 404) {
              player.x +=100
-          } else if(keyCode === 'down' && player.y < 400) {
+          } else if(keyCode === 'down' && player.y < 392) {
              player.y += 83;
           }
        }
