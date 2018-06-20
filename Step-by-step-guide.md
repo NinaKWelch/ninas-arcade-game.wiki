@@ -317,6 +317,7 @@ This is how the game ends, if the player and an enemy collide.
    To do this, we can add a new variable and give it a value that represents maximum number of new tries. 
 
    ```
+   // Variables
    var lives = 5;
    ```
    Then we need to add a function that resets the canvas as long as there a lives left. 
@@ -488,7 +489,7 @@ This is how the game ends, if the player and an enemy collide.
    Then we can add variables that we can call to change the starter values.
 
    ```
-   // variables
+   // Variables
    var lives = 5;
    var tokens = 0;
 
@@ -541,7 +542,8 @@ This is how the game ends, if the player and an enemy collide.
                tokens += 100;
             }
 
-            // Remove the gem form the canvas
+            // Show the new score and remove the gem form the canvas
+            showTokens.textContent = tokens;
             gem.x = undefined;
          };
       }
