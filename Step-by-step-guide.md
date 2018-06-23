@@ -144,18 +144,19 @@
    
 ***
 
-   At this point, this is the screen you should see, when you open the `index.html` on your browser:
+   At this point, your screen should look like this, when you open the `index.html` on your browser:
 
    ![](http://res.cloudinary.com/ninaw/image/upload/v1529068637/arcade_game_1_t4h1qv.png)
 
 ***
 
 ## 4. Game Loop
-   In this game, the movement of the player is controlled by keyboard keys and the enemies move form left to right at random speeds. The player wins the game by reaching to the top or looses the game, if he collides with the enemy.
+
+   In this game, the movement of the player is controlled by keyboard keys and the enemies move form left to right at random speeds. The player wins the game by reaching to the top or looses a life, if he collides with the enemy. 
 
    ### Player Input
 
-   We have already been given the event listener for the **up**, **down**, **left** and **right** keys in the `app.js`.
+   We have already been given the [event listener](https://developer.mozilla.org/en-US/docs/Web/API/EventListener) for the **up**, **down**, **left** and **right** keys in the `app.js`.
 
    ```
    // This listens for key presses and sends the keys to your
@@ -172,7 +173,7 @@
    });
    ```
 
-   Next, we have to add the `handleInput()` method to our player object, so that when we press the keys, the player will move accordingly. We will use the `keyCode` as our function parameter. 
+   Next, we have to add the `handleInput()` method to our player object, so that when we press the keys, the player will move accordingly. We will use the `keyCode` as our [argument](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/arguments). 
 
   It is also important to remember, that the player should not step outside of the canvas.
 
@@ -196,7 +197,7 @@
 
   ### Enemy Speed
 
-  To make the enemies move across the canvas at different speeds, the `Enemy.prototype.update()` method needs to update each enemy position differently. This can be done by increasing the value of `x` (x moves the object from left to right) by a random number. 
+  To make the enemies move across the canvas at different speeds, the `Enemy.prototype.update()` method needs to update each enemy position differently. This can be done by increasing the value of **x** (x moves the object from left to right) by a random number. 
 
    First, add a speed property to the Enemy object using [`Math.random()`](https://www.w3schools.com/Jsref/jsref_random.asp).
 
@@ -209,7 +210,7 @@
    };
    ``` 
 
-   Then add a new value to `this.x` in the `Enemy.prototype.update()` method. For consistency, we are also asked to multiply any movement by the `dt` parameter (a time delta between ticks) defined by the `main()` loop in `engine.js`. 
+   Then add a new value to `this.x` in the `Enemy.prototype.update()` method. For consistency, we are also asked to multiply any movement by the `dt` parameter (a [time delta](https://en.wikipedia.org/wiki/Delta_timing) between ticks) defined by the `main()` loop in `engine.js`. 
 
    We also have to create a 'loop' for the enemies, so that they move in and out of the canvas in a continuous cycle. 
 
@@ -248,7 +249,7 @@ Now, both the player and enemies are moving.
 
    ### Collision detection
 
-   Each time the game loop updates the canvas, everything is redrawn. If the player position is the same as one of the enemies, there is a collision and the game ends. 
+   Each time the game loop updates the canvas, everything is redrawn. If the player position is the same as one of the enemies, there is a collision and the player looses a life. 
 
    Collision detection could be added to the entities themselves or in a separate `checkCollisions()` function as explainend in the `engine.js` file.
 
@@ -317,7 +318,7 @@ This is how the game ends, if the player and an enemy collide.
    // Variables
    var lives = 5;
    ```
-   Then we need to add a function that resets the canvas as long as there a lives left. 
+   Then we need to add a function that resets the canvas as long as there are lives left. 
 
    ```
    function replay() {
@@ -374,7 +375,7 @@ This is how the game ends, if the player and an enemy collide.
 
    To make the game more interesting the player can collect gems. Gems will be scattered randomly on the canvas.
 
-   First, we need to load the image files for gems to the Resources array in `engine.js`.
+   First, we need to load the image files for gems to the **Resources array** in `engine.js`.
 
    ```
    /* Go ahead and load all of the images we know we're going to need to
