@@ -312,13 +312,13 @@ This is how the game ends, if the player and an enemy collide.
 ## 5. Adding lives
 
    In most games the player can try reaching the goal a few times before the game ends. 
-   To do this, we can add a new variable and give it a value that represents maximum number of new tries. 
+   To do this, go to `app.js` and add a new variable and give it a value that represents maximum number of new tries. 
 
    ```
    // Variables
    var lives = 5;
    ```
-   Then we need to add a function that resets the canvas as long as there are lives left. 
+   Then we need to add a function that resets the player and enemy game objects as long as there are lives left. 
 
    ```
    function replay() {
@@ -338,7 +338,7 @@ This is how the game ends, if the player and an enemy collide.
    
    ```
  
-   Next, we need to add a function to `app.js` that will render the lives to the canvas in real time.
+   Next, we need to add another function that will render the lives to the canvas in real time.
 
 
    ```
@@ -457,7 +457,7 @@ This is how the game ends, if the player and an enemy collide.
 
    In this game each gems has a different value. The value is added to the score. 
 
-   First, let's add a score variable.
+   First, go to `app.js` and add a score variable.
 
    ```
    // Variables
@@ -466,7 +466,7 @@ This is how the game ends, if the player and an enemy collide.
 
    ```
    
-   Now we are ready to write a function to `app.js` that will render the score to the canvas in real time.
+   Now we are ready to write a function that will render the score to the canvas in real time as we did with `renderLives()`.
 
    ```
    function renderScore() {
