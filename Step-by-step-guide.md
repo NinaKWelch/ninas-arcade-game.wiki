@@ -357,6 +357,7 @@ This is how the game ends, if the player and an enemy collide.
 
         renderLives();
     }
+   ```
 
 ## 6. Adding Gems
 
@@ -480,7 +481,7 @@ This is how the game ends, if the player and an enemy collide.
    Lastly, we need to go to `engine.js` and call this function in `renderEntities()`.
 
    ```
-       function renderEntities() {
+   function renderEntities() {
         ...
 
         renderScore();
