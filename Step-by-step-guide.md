@@ -463,7 +463,7 @@ This is how the game ends, if the player and an enemy collide.
    ```
    // Variables
    var lives = 5;
-   var tokens = 0;
+   var score = 0;
 
    ```
    
