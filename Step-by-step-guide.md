@@ -338,38 +338,25 @@ This is how the game ends, if the player and an enemy collide.
    
    ```
  
-   Next, we need to add this new functionality to the `checkCollisions()` function.
+   Next, we need to add a function to `app.js` that will render the lives to the canvas in real time.
 
 
    ```
-   // Check if the player and an enemy collide before player reaches the top
-   function checkCollisions() {
-      // loop enemies array
-      for(var i = 0; i < allEnemies.length; i++) {
-         var enemy = allEnemies[i];
-
-         // check if the player and an enemy collide
-         if(enemy.y === player.y && enemy.x > (player.x - 50) && enemy.x < (player.x + 50)) {
-
-            // reduce lives
-            lives--;
-
-            // end game if there are no more lives left
-            if(!lives) {
-                alert('Game over!');
-            } else {
-                // reset the game
-                startOver();
-            }
-         } else if(player.y < 0) {
-            // end game if the player reaches the top without colliding
-            setTimeout(function() {
-                alert('You won!'); // sets a short delay so that player can reach the top tile
-            }, 200);
-         }
-      }
+   function renderLives() {
+        ctx.font = "16px Arial";
+        ctx.fillStyle = "#0095DD";
+        ctx.fillText("Lives: " + lives, 108, 20);
    }
    ```
+
+   Lastly, we need to go to `engine.js` and call this function in `renderEntities()`.
+
+   ```
+   function renderEntities() {
+   ...
+
+        renderLives();
+    }
 
 ## 6. Adding Gems
 
@@ -468,86 +455,39 @@ This is how the game ends, if the player and an enemy collide.
 
    Next, we need to decide what happens when player collects a gem. 
 
-   In this game each gems has a different value. The value is counted in tokens and player will be able to buy additional lives with the tokens they have. 
+   In this game each gems has a different value. The value is added to the score. 
 
-   First, let's add a div to `index.html` that displays how many lives are left and how many tokens the player has collected.
-
-   ```
-   <body>
-      <div class="score">
-         Lives: <span class="lives">5</span><br>
-	 Tokens: <span class="tokens">0</span>
-      </div>
-      <script src="js/resources.js"></script>
-      <script src="js/app.js"></script>
-      <script src="js/engine.js"></script>
-   </body>
-   ```
-
-   Then we can add variables that we can call to change the starter values.
+   First, let's add a score variable.
 
    ```
    // Variables
    var lives = 5;
    var tokens = 0;
 
-   var showLives = document.querySelector('.lives');
-   var showTokens = document.querySelector('.tokens');
    ```
    
-   Now we are ready to write the code that will check, if the player has collected a gem. This can be added to the `checkCollisions()` function. We also need to change the token counter to match the lives.
+   Now we are ready to write a function to `app.js` that will render the score to the canvas in real time.
 
    ```
-   // Check if the player and an enemy collide or if palyer has collected a gem
-   function checkCollisions() {
-      // Loop enemies array
-      for(var i = 0; i < allEnemies.length; i++) {
-         var enemy = allEnemies[i];
-
-         // check if the player and an enemy collide
-         if(enemy.y === player.y && enemy.x > (player.x - 50) && enemy.x < (player.x + 50)) {
-
-            // reduce lives
-            lives--;
-            showLives.textContent = lives;
-
-            // end game if there are no more lives left
-            if(!lives) {
-                alert('Game over!');
-            } else {
-                // reset the game
-                startOver();
-            }
-         } else if(player.y < 0) {
-            // end game if the player reaches the top without colliding
-            setTimeout(function() {
-                alert('You won!'); // sets a short delay so that player can reach the top tile
-            }, 200);
-         }
-      }
-      // Loop gems array
-      for(var i = 0; i < allGems.length; i++) {
-         var gem = allGems[i];
-
-         // check if the player picks up a gem
-         if(gem.x === player.x  && gem.y > (player.y - 50) && gem.y < (player.y + 50)) {
-            // Add tokens based on gem type
-            if(gem.sprite === 'images/gem-green.png') {
-               tokens += 500;
-            } else if(gem.sprite === 'images/gem-blue.png') {
-               tokens += 250;
-            } else if(gem.sprite === 'images/gem-orange.png') {
-               tokens += 100;
-            }
-
-            // Show the new score and remove the gem form the canvas
-            showTokens.textContent = tokens;
-            gem.x = undefined;
-         };
-      }
+   function renderScore() {
+        ctx.font = "16px Arial";
+        ctx.fillStyle = "#0095DD";
+        ctx.fillText("Score: " + score, 8, 20);
    }
-   ```
 
+   ```
+   
+   Lastly, we need to go to `engine.js` and call this function in `renderEntities()`.
+
+   ```
+       function renderEntities() {
+        ...
+
+        renderScore();
+        renderLives();
+    }
+   ``` 
+   
 ***
 
 These are the basics for the Arcade Game without any frills.
