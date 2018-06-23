@@ -1,19 +1,19 @@
 ## 1. Game Canvas
 
-   For this project the canvas element has already been created in the `engine.js` file. 
+   The [canvas element](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/canvas) for this project has already been created in the `engine.js` file. 
 
    ```
    var doc = global.document,
        canvas = doc.createElement('canvas'),
    ``` 
 
-   To issue drawing commands the canvas needs a context element. This game is drawn in 2D. 
+   To issue drawing commands the canvas needs a [context element](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D). This game is drawn in 2D. 
 
    ```
    var cxt = canvas.getContext('2d'),
    ```
 
-   The canvas dimensions have also been set and the canvas has been appended to the `index.html` document.
+   The [width](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/width) and [height](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/height) properties have also been set and the canvas has been appended to the `index.html` document.
 
    ```
    canvas.width = 505;
@@ -29,19 +29,19 @@
 
    The canvas is divided into 6 rows and 5 columns (see `render()` function in `engine.js`). Row height is 83px and column width 101px.
   
-   Note that each block (water, stones & grass) image has a transparent top margin of about 50px, so the top left corner of canvas is actually 50px above the visible blocks. This is important to know when we start positioning and moving the game objects on the canvas. 
+   Note that each image block (water, stones & grass) has a transparent top margin of about 50px, so the top left corner of canvas is actually 50px above the visible blocks. This is important to know when we start positioning and moving the game objects on the canvas. 
 
 
 ## 3. Game Objects
 
-   The Arcade Game has 2 or 3 types of objects
+   The Arcade Game has 2 or 3 types of [objects](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object):
    * Enemies
    * Player(s)
    * Gems (optional)
 
    ### The Enemy Object
-   The Enemy constructor function has already been created in `app.js`. 
-   To start with, it also has one parameter.
+   The Enemy [constructor function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/constructor) has already been created in `app.js`. 
+   To start with, it also has one **property**.
 
    NOTE: **This** keyword refers to the Enemy constructor function (functions are first-class objects).
 
@@ -51,7 +51,7 @@
    };
    ```
   
-   We also have a render method for the Enemy Object
+   We also have a [render method](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D) for the Enemy Object.
 
    ```
    // Draw the enemy on the screen, required method for game
@@ -60,21 +60,19 @@
    };
    ```
 
- The `drawImage` is asking for 3 parameters: 
-1. the image to draw (this.sprite)
-2. the x coordinate for the image (this.x)
-3. the y coordinate for the image (this.y)
+ The `ctx.drawImage` is asking for 3 parameters: 
+1. `Resources.get(this.sprite)` - the image to draw
+2. `this.x` - the x coordinate for the image
+3. `this.y` - the y coordinate for the image 
 
-   So, to place the enemy on the canvas we need to set its x and y coordinates.
+   So, to place the enemy on the canvas we need to set its **x** and **y** coordinates.
 
-   The coordinates start form the top left of the canvas where (x, y) = (0, 0).
-
-   Based on this, we can calculate the starting position of the enemies and the player using x and y coordinates. The coordinates start form the top left of the canvas where (x, y) = (0, 0). 
+   The [canvas coordinate space](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Drawing_shapes) start form the top left of the canvas where (x, y) = (0, 0).
 
   * if x > 0 the object moves to the right
   * if y > 0 the object moves down the canvas
 
-  We can also set these coordinates as parameters for the Enemy constructor function, so that each new enemy object we create, can have it's own coordinates.
+  We can also set these coordinates as [parameters](https://www.w3schools.com/js/js_function_parameters.asp) for the Enemy constructor function, so that each new enemy object we create, can have it's own coordinates.
 
   ```
    var Enemy = function(x, y) {
@@ -84,9 +82,9 @@
    };
    ```
    
-   Now we are ready to instantiate more enemy objects using the **new** operator. 
+   Now we are ready to instantiate more enemy objects using the [new operator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/new). 
   
-  To calculate the enemy1's y coordinate we can try to match its bottom left corner with the bottom left corner of the first stone block from the top. The enemy image has about 15px transparent bottom margin so we have to take that into account. 
+  To calculate the enemy1's **y** coordinate we can try to match its bottom left corner with the bottom left corner of the first stone block from the top. The enemy image has about 15px transparent bottom margin so we have to take that into account. 
    
    (50 + 83 + 83) - (171 - 15) = 60
 
@@ -100,7 +98,7 @@
 
    ```
    
-   Next, we are asked to place all enemy objects in an array called `allEnemies`. 
+   Next, we are asked to place all enemy objects in an [array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array) called `allEnemies`. 
    This is so that `renderEntities()` function can render all the enemy objects on the canvas (see `engine.js`). 
 
    ```
@@ -109,7 +107,7 @@
    ```
  
    ### The Player Object
-   Now that we know how the Enemy constructor function was created we can create one for the Player too.
+   Now that we know how the Enemy constructor function was created, we can create one for the Player too.
 
    ```
    // Now write your own player class
@@ -120,7 +118,7 @@
    };
    ```
 
-   Just like the Enemy object, the Player object requires an `update()` and `render()` method to create the Game Loop.
+   Just like the Enemy object, the Player object requires an `update()` and `render()` method to create the [game loop](https://developer.mozilla.org/en-US/docs/Games/Anatomy).
 
    ```
    // This class requires an update() and render() method.
@@ -137,8 +135,7 @@
    };
    ```
    
-   This is our Player constructor function and we can use it to instantiate our Player object using the **new** 
-   operator.
+   This is our Player constructor function and we can use it to instantiate our Player object using the [new operator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/new).
 
    ```
    // Place the player object in a variable called player
