@@ -445,14 +445,6 @@ This is how the game ends, if the player and an enemy collide.
       });
    }
    ```
- 
-   Now we have some gems on the canvas!
-
-***
-
-![](http://res.cloudinary.com/ninaw/image/upload/v1529524155/arcade_game_4_lrwjjd.png)
-
-***
 
    Next, we need to decide what happens when player collects a gem. 
 
@@ -488,7 +480,11 @@ This is how the game ends, if the player and an enemy collide.
         renderLives();
     }
    ``` 
-   
+
+***
+
+![](http://res.cloudinary.com/ninaw/image/upload/v1529790111/arcade_game_4_c5d8di.png)
+
 ***
 
 These are the basics for the Arcade Game without any frills.
