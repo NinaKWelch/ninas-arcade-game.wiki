@@ -93,6 +93,29 @@ Next, go to `engine.js` and comment out the following code:
 
         player.render();*/
 ```
+We also need to add all the sprite images used in the game to the `Resources` array in `engine.js`:
+
+```
+    Resources.load([
+        'images/stone-block.png',
+        'images/water-block.png',
+        'images/grass-block.png',
+        'images/enemy-bug.png',
+        'images/char-boy.png',
+        'images/char-cat-girl.png',
+        'images/char-horn-girl.png',
+        'images/char-pink-girl.png',
+        'images/char-princess-girl.png',
+        'images/selector.png',
+        'images/key.png',
+        'images/gem-blue.png',
+        'images/gem-green.png',
+        'images/gem-orange.png',
+        'images/heart.png',
+        'images/rock.png',
+        'images/star.png'
+    ]);
+```
 
 ## 2. Character Selection
 
@@ -288,7 +311,6 @@ function resetGame() {
      // Move the player back to the starting position
      player.x = 202;
      player.y = 392;
-     // TODO: reset the score
 };
 ```
 
@@ -297,3 +319,9 @@ function resetGame() {
 ![](http://res.cloudinary.com/ninaw/image/upload/v1530033615/arcade_game_6_xzjeiq.png)
 
 ***
+
+## 4. Collectables
+
+The player will collect 10 objects too win the game. Lets first create a constructor function for them.
+
+ 
