@@ -141,7 +141,7 @@ player.render = null; // Do not render the player before character is selected
 
 ```
 
-Before we add the render method to the `renderEntities()` function, let's create an array for the characters:
+Before we render the characters on the canvas, let's create an array for them:
 
 ```
 // Array for game characters
@@ -162,7 +162,7 @@ Now that we have set up all character selection objects, let's head to `engine.j
 
 ```
 
-So, if the player render method is null/undefined, we display the selector and characters array. 
+By adding the `if` statement, we only render the selector and characters array, if the player render method is set to null/undefined. 
 
 ***
 
