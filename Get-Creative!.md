@@ -280,6 +280,20 @@ function startGame() {
 };
 ```
 
-I've also added the `player.update` method here although it's still empty. 
+I've also added the `player.update` method here although it's still empty. We can also add a basic `resetGame()` function that returns the player into the starting position.
 
+```
+// Reset the game
+function resetGame() {
+     // Move the player back to the starting position
+     player.x = 202;
+     player.y = 392;
+     // TODO: reset the score
+};
+```
 
+***
+
+![](http://res.cloudinary.com/ninaw/image/upload/v1530033615/arcade_game_6_xzjeiq.png)
+
+***
