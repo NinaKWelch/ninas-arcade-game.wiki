@@ -170,7 +170,7 @@ By adding the `if` statement, we only render the selector and characters array, 
 
 ***
 
-Now that all the characters are rendered, we have to set up an `eventListener` for the selector. To do this, go to `app.js` and add a `handleInput` method for the selector and a new allowed key for 'enter'.
+Now that all the characters are rendered, we have to set up an `eventListener` for the selector object. To do this, go to `app.js` and add a `handleInput` method for the selector object and a new allowed key for 'enter'.
 
 ```
 document.addEventListener('keyup', function(e) {
@@ -202,4 +202,5 @@ selector.handleInput = function(keyCode) {
 };
 ```
 
-Because the same keys are used for the player, it is important to make sure that once the player is selected, pressing 'enter' does not change the character, by adding that condition to the `if` statement.
+Because the same keys are used for the player object, it is important to make sure that pressing 'enter' does not change the character once the game has started. 
+
