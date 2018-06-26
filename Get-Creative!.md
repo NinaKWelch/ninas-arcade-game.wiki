@@ -1,4 +1,4 @@
-# Get Creative
+
 **Once you have mastered the [basic building blocks](https://github.com/NinaKWelch/ninas-arcade-game/wiki/Step-by-step-guide) of the game it's time to get creative.**
 
 **Figure out what you want the game to do and start with a clean slate & a clear mind!**
@@ -13,12 +13,12 @@
    * Player character selection 
    * Rules of the game
 
-### 3. Game starts
+### 2. Game starts
    * Level 1: Player must collect the key
    * Level 2: Player must collect 3 gems
    * Level 3: Player must collect 6 hearts
 
-### 4. Game ends
+### 3. Game ends
    * Display score 
 ***
 
@@ -53,21 +53,20 @@ The player can reset the game anytime they want to.
 * a random ball is set in motion from the top right of the canvas
 
 ## Level 2
+
 * 3 gems are scattered randomly on the canvas
-* the rocks are moved randomly to new positions
+* 3 rocks are moved randomly to new positions
 * 2 bugs get added and start moving set speeds across the canvas from left to right on the grass blocks
+* the random ball continues it's motion 
 
+## Level 3
 
-* Once the player has collected the key, 3 gems will appear on the canvas in random positions.
-* When all the gems have been collected 6 hearts will appear on the canvas in random positions.
-* After all the hearts have been collected the player wins the game
-
-
-
-
-
-
+* 6 stars are scattered randomly on the canvas
+* 3 rocks are moved randomly to new positions
+* 2 bugs get added and start moving set speeds across the canvas from left to right on the top and bottom blocks
+* the random ball continues it's motion
 
 
 
-Once I figured out how to do the basic game functionality, I wanted to  version of the game, I started thinking 
+
+
