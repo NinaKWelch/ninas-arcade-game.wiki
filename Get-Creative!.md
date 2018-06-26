@@ -67,6 +67,107 @@ The player can reset the game anytime they want to.
 * the random ball continues it's motion
 
 
+***
+# Game Development
 
+## 1. Preparation
+
+Create a new repository from the [original files](https://github.com/udacity/frontend-nanodegree-arcade-game) and and open `app.js`. Comment out everything related to the Enemy constructor function, but keep the event listener active.
+
+Next, go to `engine.js` and comment out the following code:
+
+```
+    function updateEntities(dt) {
+       /*allEnemies.forEach(function(enemy) {
+            enemy.update(dt);
+        });
+        player.update();*/
+    }
+
+    ...
+
+    function renderEntities() {
+       /*allEnemies.forEach(function(enemy) {
+            enemy.render();
+        });
+
+        player.render();*/
+```
+
+## 2. Player Character Selection
+
+To display all the character options on the screen, let's first create a constructor function:
+
+```
+// Character selection constructor function
+var CharSelector = function(x, y) {
+    this.x = x;
+    this.y = y;
+    this.sprite = 'images/char-boy.png'; // Default character
+    this.render = function() {
+        ctx.drawImage(Resources.get(this.sprite), this.x, this.y);
+    };
+};
+```
+Then the objects for character selector, 5 different characters and the player:
+
+```
+// Character selector objects
+var selector = new CharSelector(0, 415); // Selector for characters
+var charBoy = new CharSelector(0, 407); // 1. character
+var charCatGirl = new CharSelector(101, 407); // 2. character
+var charHornGirl = new CharSelector(202, 407); // 3. character
+var charPinkGirl = new CharSelector(303, 407); // 4. character
+var charPrincessGirl = new CharSelector(404, 407); // 5. character
+var player = new CharSelector(202, 392); // Player
+```
+
+The selector and each character have a different sprite than the constructor, so we need to change it:
+
+```
+//Character selector object properties
+selector.sprite = 'images/selector.png';
+charCatGirl.sprite = 'images/char-cat-girl.png';
+charHornGirl.sprite = 'images/char-horn-girl.png';
+charPinkGirl.sprite = 'images/char-pink-girl.png';
+charPrincessGirl.sprite = 'images/char-princess-girl.png';
+``` 
+
+The player sprite has to be chosen, so we do not want to see the player on the opening screen:
+
+```
+// Character selector methods
+player.render = null; // Do not render the player before character is selected
+
+```
+
+Before we add the render method to the `renderEntities()` function, let's create an array for the characters:
+
+```
+// Array for game characters
+var allChar = [charBoy, charCatGirl, charHornGirl, charPinkGirl, charPrincessGirl];
+```
+
+Now that we have set up all character selection objects, let's head to `engine.js` and add them to the `renderEntities()` function:
+
+```
+    function renderEntities() {
+        if (!player.render) {
+            selector.render();
+
+            allChar.forEach(function(char) {
+                char.render();
+            });
+        }
+
+```
+
+So, if the player render method is null/undefined, we display the selector and characters array. 
+
+***
+
+![](http://res.cloudinary.com/ninaw/image/upload/v1530030526/arcade_game_5_jswwaa.png)
+
+***
 
 
