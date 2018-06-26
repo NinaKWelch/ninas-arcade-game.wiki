@@ -204,3 +204,82 @@ selector.handleInput = function(keyCode) {
 
 Because the same keys are used for the player object, it is important to make sure that pressing 'enter' does not change the character once the game has started. 
 
+Now we have all the characters on the canvas and the user can move the selector left and right. Next, we need to create the `selectChar()` function that is run when a user presses the 'enter' key.
+
+```
+// Select character at the start of the game
+function selectChar() {
+
+    // Assign the chosen player character
+    if (selector.x === 0) {
+        player.sprite = 'images/char-boy.png';
+    } else if (selector.x === 101) {
+        player.sprite = 'images/char-cat-girl.png';
+    } else if (selector.x === 202) {
+        player.sprite = 'images/char-horn-girl.png';
+    } else if (selector.x === 303) {
+        player.sprite = 'images/char-pink-girl.png';
+    } else if (selector.x === 404) {
+        player.sprite = 'images/char-princess-girl.png';
+    };
+
+    // Render the player on the canvas
+    player.render = function() {
+        ctx.drawImage(Resources.get(this.sprite), this.x, this.y);
+    };
+
+    startGame();
+};
+```
+
+We also need to add the player render method to the `renderEntities()` function:
+
+```
+    function renderEntities() {
+        if (!player.render) {
+            selector.render();
+
+            allChar.forEach(function(char) {
+                char.render();
+            });
+        }
+
+        if (player.render) {
+            player.render();
+        }
+```
+
+There we have it. User can select a player by pressing 'enter' and the game is set.
+
+## 3. Player Movement
+
+At the start of the game the player is positioned on the bottom middle block, but no `handleInput` method has yet been created to move the player. We can add this to the new `startGame()` function.
+
+```
+// Start the game
+function startGame() {
+
+    // Move the player with keyboard commands
+    player.handleInput = function(keyCode) {
+        if (keyCode === 'left' && this.x > 100) {
+            this.x -= 101;
+        } else if (keyCode === 'up' && this.y > 0) {
+            this.y -= 83;
+        } else if (keyCode === 'right' && this.x < 404) {
+            this.x += 101;
+        } else if (keyCode === 'down' && this.y < 392) {
+            this.y += 83;
+        } else if (keyCode === 'enter') {
+            resetGame();
+        }
+    };
+
+    // Update method for the player
+    player.update = function() {
+    };
+};
+```
+
+I've also added the `player.update` method here although it's still empty. 
+
+
