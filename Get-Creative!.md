@@ -94,7 +94,7 @@ Next, go to `engine.js` and comment out the following code:
         player.render();*/
 ```
 
-## 2. Player Character Selection
+## 2. Character Selection
 
 To display all the character options on the screen, let's first create a constructor function:
 
@@ -170,4 +170,36 @@ By adding the `if` statement, we only render the selector and characters array, 
 
 ***
 
+Now that all the characters are rendered, we have to set up an `eventListener` for the selector. To do this, go to `app.js` and add a `handleInput` method for the selector and a new allowed key for 'enter'.
 
+```
+document.addEventListener('keyup', function(e) {
+   var allowedKeys = {
+      13: 'enter',
+      37: 'left',
+      38: 'up',
+      39: 'right',
+      40: 'down'
+    };
+    selector.handleInput(allowedKeys[e.keyCode]);
+    player.handleInput(allowedKeys[e.keyCode]);
+});
+```
+
+Then add the `handleInput` method to the selector object:
+
+```
+// Character selector methods
+selector.handleInput = function(keyCode) {
+    // Move the selector to choose a character
+    if (keyCode === 'enter' && !player.render) {
+        selectChar();
+    } else if (keyCode === 'left' && this.x > 100) {
+        this.x -= 101;
+    } else if (keyCode === 'right' && this.x < 404) {
+        this.x += 101;
+    }
+};
+```
+
+Because the same keys are used for the player, it is important to make sure that once the player is selected, pressing 'enter' does not change the character, by adding that condition to the `if` statement.
