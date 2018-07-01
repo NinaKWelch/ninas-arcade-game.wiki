@@ -726,11 +726,11 @@ All done!
 
 ***
 
-10. Enemies
+## 10. Enemies
 
 Now that we know what the player has to do to win the game, let's make it harder to win by introducing some enemies. 
 
-First, let's a constructor function:
+First, let's add enemy constructor function:
 
 ```
 // Enemy constructor function
@@ -771,7 +771,7 @@ var allEnemies = [enemy1, enemy2, enemy3];
 
 ```
 
-Next, go to `engine.js` and add the `allEnemies` array to the `updateEntities(dt)` and `renderEntities()` functions.
+Next, go to `engine.js` and add the `allEnemies` array to `updateEntities(dt)` and `renderEntities()` functions.
 
 ```
     function updateEntities(dt) {
@@ -797,7 +797,7 @@ Next, go to `engine.js` and add the `allEnemies` array to the `updateEntities(dt
     }
 ```
 
-At the moment the enemies only move in and out of the canvas. To loop the movement, add this code to function `checkCollisions()`:
+At the moment the enemies only move in and out of the canvas. To loop the movement, add this code to `checkCollisions()`:
 
 ```
 function checkCollisions() {
