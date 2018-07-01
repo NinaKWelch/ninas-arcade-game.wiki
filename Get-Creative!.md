@@ -511,7 +511,7 @@ When all this is set the key will pop to the top when player collects it and the
 
 ***
 
-## 6. Level Two - collecting the gems
+## 7. Level Two - collecting the gems
 
 On level two, the player collects gems. Let's set up collision detection for them.
 
@@ -569,7 +569,7 @@ function checkCollisions() {
 
 Great! Once all the gems are collected let's move to level three.
 
- ## 6. Level Three - collecting the hearts
+## 8. Level Three - collecting the hearts
 
 To set up level three, we need to detect, when all gems have been collected. 
 
@@ -616,7 +616,7 @@ function checkCollisions() {
 }
 ```
 
-At this point, the hears will not appear on the canvas when all the gems have been collected. To do so, we'll have to call the `levelThree` function from the `addToCollected()` function:
+At this point, the hearts will not appear on the canvas when all the gems have been collected. To do so, we'll have to call the `levelThree` function from the `addToCollected()` function:
 
 ```
 function addToCollected(collectable) {
@@ -659,5 +659,160 @@ There we have it, we've reached level three!
 ***
 
 ![](http://res.cloudinary.com/ninaw/image/upload/v1530440986/arcade_game_9_meynis.png)
+
+***
+
+
+## 9. Winning the game
+
+Now that all the hearts are on the canvas, we'll need to collision detection for them. At this point we can also determine, when the game is won.
+
+Let's start with creating winGame() function.
+
+```
+// Player wins the game
+function winGame() {
+    alert('You won!');
+};
+```
+Then, let's add the collision detection for hearts and check if all of them have been collected
+ 
+```
+function checkCollisions() {
+
+    // Check if Player collects the key, gems & hearts
+    if (allHearts.length === 0) {
+        // Player wins the game
+        setTimeout(function() {
+            winGame();
+        }, 400);
+    } else if (allGems.length === 0) {
+        for (var i = 0; i < allHearts.length; i++) {
+            var anyHeart = allHearts[i];
+            var heartIndex = allHearts.indexOf(allHearts[i]);
+
+            if (anyHeart.x === player.x && anyHeart.y > (player.y - 50) && anyHeart.y < (player.y + 50)) {
+                // Move the gem to collected
+                addToCollected(anyHeart);
+                // remove the gem from allGems array
+                allHearts.splice(heartIndex, 1);
+            }
+        };
+    } else if (allCollected.length > 0 && allCollected.length < 5) {
+        for (var i = 0; i < allGems.length; i++) {
+            var anyGem = allGems[i];
+            var gemIndex = allGems.indexOf(allGems[i]);
+
+            if (anyGem.x === player.x && anyGem.y > (player.y - 50) && anyGem.y < (player.y + 50)) {
+                // Move the gem to collected
+                addToCollected(anyGem);
+                // remove the gem from allGems array
+                allGems.splice(gemIndex, 1);
+            }
+        };
+    } else if (allCollected.length === 0 && key.x === player.x && key.y > (player.y - 50) && key.y < (player.y + 50)) {
+        // Add the key to collected array
+        addToCollected(key);
+        // Move to level two
+        levelTwo();
+    };
+```
+
+All done!
+
+***
+
+![](http://res.cloudinary.com/ninaw/image/upload/v1530442748/arcade_game_10_zz0kam.png)
+
+***
+
+10. Enemies
+
+Now that we know what the player has to do to win the game, let's make it harder to win by introducing some enemies. 
+
+First, let's a constructor function:
+
+```
+// Enemy constructor function
+var Enemy = function(x, y) {
+    this.x = x;
+    this.y = y;
+    // randomised speed for each of the enemy objects
+    this.speed = Math.floor((Math.random() * 1000) + 1);
+    // The image/sprite for enemies (uses a helper to easily load images)
+    this.sprite = 'images/enemy-bug.png';
+    this.update = function(dt) {
+        // Update the enemy's position
+        // multiply any movement by the dt parameter (a time delta between ticks)
+        // (ensures the game runs at the same speed for all computers)
+        this.x += this.speed * dt;
+    }
+    this.render = function() {
+        ctx.drawImage(Resources.get(this.sprite), this.x, this.y);
+    };
+};
+```
+
+Then the enemy objects:
+
+```
+// Enemy objects
+var enemy1 = new Enemy(-100, 60);
+var enemy2 = new Enemy(-100, 143);
+var enemy3 = new Enemy(-100, 226);
+
+```
+
+And the `allEnemies` array:
+
+```
+// Array for enemies
+var allEnemies = [enemy1, enemy2, enemy3];
+
+```
+
+Next, go to `engine.js` and add the `allEnemies` array to the `updateEntities(dt)` and `renderEntities()` functions.
+
+```
+    function updateEntities(dt) {
+        if (player.render) {
+            player.update();
+
+            allEnemies.forEach(function(enemy) {
+                enemy.update(dt);
+            });
+        }
+    }
+
+    function renderEntities() {
+        ...
+        if (player.render) {
+            key.render();
+            star.render();
+
+            allEnemies.forEach(function(enemy) {
+                enemy.render();
+            });
+        ...
+    }
+```
+
+At the moment the enemies only move in and out of the canvas. To loop the movement, add this code to function `checkCollisions()`:
+
+```
+function checkCollisions() {
+    ...
+    // Keep enemy moving across the canvas
+    for (var i = 0; i < allEnemies.length; i++) {
+        if (allEnemies[i].x > 505) {
+            allEnemies[i].x = -100;
+        }
+    };
+}
+```
+
+***
+
+![](http://res.cloudinary.com/ninaw/image/upload/v1530445403/arcade_game_11_viipcw.png)
 
 ***
