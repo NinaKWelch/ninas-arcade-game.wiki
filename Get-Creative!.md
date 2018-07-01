@@ -423,10 +423,7 @@ function addToCollected(collectable) {
 };
 ```
 
-We'll add some more code to this a bit later on. 
-
-
-## 6. Collecting the key
+## 6. Level One - collecting the key
 
 So far, we have set up what happens to the collected items. Now we have to detect when they are collected. 
 
@@ -442,7 +439,7 @@ function checkCollisions() {
     };
 };
 ```
-We'll also add `levelTwo()` function that renders the gems on the canvas, when the key is collected.
+Now, let's add the `levelTwo()` function that renders the gems on the canvas, when the key is collected.
 
 ```
 // Start second level of the game
@@ -462,18 +459,14 @@ function levelTwo() {
 
 Gem coordinates are somewhat random:
 
-- blue gem will be somewhere on the stone block rows
+- blue gem will be somewhere on the stone blocks
 - green and orange gems will be somewhere on the grass blocks
 
-The green and orange gems maybe end up on the same block, so we'll have to move them if this happens. 
+The green and orange gems may end up on the same block. If this happens, we'll have to move them.
 
 ```
 function checkCollisions() {
-    if (allCollected.length === 0 && key.x === player.x && key.y > (player.y - 50) && key.y < (player.y + 50)) {
-       // Add the key to collected array
-       addToCollected(key);
-       levelTwo();
-    };
+    ...
 
      // Move green and orange gems if they are in the same position
     if (greenGem.y === orangeGem.y && greenGem.x === orangeGem.x) {
@@ -506,8 +499,7 @@ Lastly, add some changes to `engine.js`:
                 });
 
             };
-            // Player is always last on the render list
-            player.render();
+            ...
         };
 ```
 
@@ -519,3 +511,153 @@ When all this is set the key will pop to the top when player collects it and the
 
 ***
 
+## 6. Level Two - collecting the gems
+
+On level two, the player collects gems. Let's set up collision detection for them.
+
+```
+function checkCollisions() {
+    if (allCollected.length > 0 && allCollected.length < 5) {
+        for (var i = 0; i < allGems.length; i++) {
+            var anyGem = allGems[i];
+            var gemIndex = allGems.indexOf(allGems[i]);
+
+            if (anyGem.x === player.x && anyGem.y > (player.y - 50) && anyGem.y < (player.y + 50)) {
+                // Move the gem to collected
+                addToCollected(anyGem);
+                // remove the gem from allGems array
+                allGems.splice(gemIndex, 1);
+            }
+        };
+    } else if (allCollected.length === 0 && key.x === player.x && key.y > (player.y - 50) && key.y < (player.y + 50)) {
+        // Add the key to collected array
+        addToCollected(key);
+        // Move to level two
+        levelTwo();
+    };
+}
+```
+
+Now the player can collect the gems, but they will not appear at the top of the canvas once collected (although the key does). The happens, because we're using the `allGems` array to render the gems and each time a gem is collected, we remove it form the array. At the same time, we're moving the gems to the `allCollected` array.
+
+So, to make the gems appear on top, we can add the `allCollected` array into `renderEntities()` function:
+
+
+```
+        if (player.render) {
+            key.render();
+
+            allCollected.forEach(function(collectable) {
+                collectable.render();
+            });
+            ...
+        }
+```
+
+Also, let's put all collected items in an orderly row. This is done by multiplying the index of each collected item by 50.
+
+```
+function checkCollisions() {
+    ...
+    // Place each collectable 50px apart in the order they are collected
+    // The x coordinate for first collectable is 0 
+    for (var i = 0; i < allCollected.length; i++) {
+        allCollected[i].x = allCollected.indexOf(allCollected[i]) * 50;
+    };
+} 
+```
+
+Great! Once all the gems are collected let's move to level three.
+
+ ## 6. Level Three - collecting the hearts
+
+To set up level three, we need to detect, when all gems have been collected. 
+
+Let's start by creating `levelThree()` function.
+
+```
+// Start third level of the game (player must collect the hearts)
+function levelThree() {
+
+    // Render the hearts on the canvas
+    allHearts.forEach(function(heart) {
+        heart.x = Math.floor((Math.random() * 5) + 0) * 101;
+        heart.y = Math.floor((Math.random() * 1) + 0) * 83;
+        heart.sprite = 'images/heart.png';
+    });
+
+    // Scatter the hearts on the blocks
+    heart3.y += 83;
+    heart4.y += 166;
+    heart5.y += 332;
+    heart6.y += 332;
+};
+```
+
+Just like the gems, the heart coordinates are somewhat random:
+
+- `heart1` and `heart2` will be on water blocks
+- `heart3` and `heart4` will be on stone blocks
+- `heart5` and `heart6` will be on grass blocks
+
+Some of them may end up on the same block. If this happens, we'll have to move them.
+
+```
+function checkCollisions() {
+    ...
+    // Move hearts if they are in the same position
+    if (heart1.y === heart2.y || heart5.y === heart6.y) {
+        heart1.x = 202;
+        heart2.x = 404;
+        heart5.x = 101;
+        heart6.x = 303;
+    };
+    ...
+}
+```
+
+At this point, the hears will not appear on the canvas when all the gems have been collected. To do so, we'll have to call the `levelThree` function from the `addToCollected()` function:
+
+```
+function addToCollected(collectable) {
+
+    ...
+    // Move to level three when all the gems have been collected
+    if (allCollected.length === 4) {
+        levelThree();
+    };
+};
+```
+
+Lastly, go to `engine.js` and add the `allHearts` array to `renderEntities` function.
+
+```
+        if (player.render) {
+            key.render();
+
+            allCollected.forEach(function(collectable) {
+                collectable.render();
+            });
+
+            if (allCollected.length >= 4) {
+                allHearts.forEach(function(heart) {
+                    heart.render();
+                });
+            } else if (allCollected[0] === key) {
+                allGems.forEach(function(gem) {
+                    gem.render();
+                });
+            };
+
+            // Player is always last on the render list
+            player.render();
+        }
+```
+
+There we have it, we've reached level three!
+
+***
+
+![](http://res.cloudinary.com/ninaw/image/upload/v1530440986/arcade_game_9_meynis.png)
+
+***
