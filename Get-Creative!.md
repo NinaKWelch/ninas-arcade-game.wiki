@@ -251,7 +251,7 @@ function selectChar() {
         ctx.drawImage(Resources.get(this.sprite), this.x, this.y);
     };
 
-    startGame();
+    levelOne();
 };
 ```
 
@@ -279,8 +279,8 @@ There we have it. User can select a player by pressing 'enter' and the game is s
 At the start of the game the player is positioned on the bottom middle block, but no `handleInput` method has yet been created to move the player. We can add this to the new `startGame()` function.
 
 ```
-// Start the game
-function startGame() {
+// Start first level of the game (player must collect the key)
+function levelOne() {
 
     // Move the player with keyboard commands
     player.handleInput = function(keyCode) {
@@ -322,6 +322,130 @@ function resetGame() {
 
 ## 4. Collectables
 
-The player will collect 10 objects too win the game. Lets first create a constructor function for them.
+The player will collect 10 objects too win the game. They are one key, 3 gems and 6 hearts.
 
+Lets first create a constructor function for them. Initially it has the coordinates and sprite of the key.
+
+```
+// Collectables constructor function
+var Collectable = function() {
+    this.x = 202;
+    this.y = -15;
+    this.sprite = 'images/key.png'; // default collectable
+    this.render = function() {
+        ctx.drawImage(Resources.get(this.sprite), this.x, this.y);
+    };   
+};
+```
+
+Now that we have the constructor function, we can start creating the new objects:
+
+```
+// Collectable objects
+var key = new Collectable();
+var blueGem = new Collectable();
+var greenGem = new Collectable();
+var orangeGem = new Collectable();
+var heart1 = new Collectable();
+var heart2 = new Collectable();
+var heart3 = new Collectable();
+var heart4 = new Collectable();
+var heart5 = new Collectable();
+var heart6 = new Collectable();
+```
+
+Then we'll give them some properties:
+
+```
+// Collectable object properties
+blueGem.sprite = 'images/gem-blue.png';
+greenGem.sprite = 'images/gem-green.png';
+orangeGem.sprite = 'images/gem-orange.png';
+```
+
+We'll also create arrays for gems, hearts and collected items. The collected items array will be empty to start with.
+
+```
+// Array for gems
+var allGems = [blueGem, greenGem, orangeGem];
+// Array for hearts
+var allHearts = [heart1, heart2, heart3, heart4, heart5, heart6];
+// Array for collected objects
+var allCollected = [];
+```
+
+## 5. The key
+
+On level one, player collects the key. The key will always be on the middle water block.
+
+the `levelOne()` function has already been created. All we need to do now, is to add the key to the `renderEntities()` function in `engine.js`.
+
+```
+if (player.render) {
+    key.render();
+
+    // Player is always last on the render list
+    player.render();
+}
+```
  
+Now the key is rendered on the canvas when a player is selected.
+
+***
+
+![](http://res.cloudinary.com/ninaw/image/upload/v1530429948/arcade_game_7_pjzqxc.png)
+
+***
+
+## 5. Collected items
+
+Each time the player collects an item it will be added to the `allCollected[]` array. We will also render each collected item on the top of the canvas in order they are collected. To start setting this up, let's add a function:
+
+```
+function addToCollected(collectable) {
+
+    // Add the collectables to allCollected array
+    allCollected.push(collectable);
+
+    // Show collectables on the top of the canvas
+    collectable.render = function() {
+        ctx.drawImage(Resources.get(this.sprite), this.x, -15, 40, 65);
+    };
+};
+```
+
+We'll add some more code to this a bit later.
+
+## 6. Collecting the key
+
+We have set up what happens to the collected items. Now we have to detect when this happens. 
+
+To do this, let's create a `checkCollisions()' function.
+
+But first, go to `engine.js` and add `checkCollisions()` to `update(dt)` function. This way `checkCollisions()` will run every time the canvas updates.
+
+```
+    function update(dt) {
+        updateEntities(dt);
+        checkCollisions();
+    }
+```
+
+Then, go back to `app.js` and add this code to the `checkCollisions()' function:
+
+```
+function checkCollisions() {
+    if (allCollected.length === 0 && key.x === player.x && key.y > (player.y - 50) && key.y < (player.y + 50)) {
+       // Add the key to collected array
+       addToCollected(key);
+    };
+};
+```
+
+When all this is set the key will pop to the top when player collects it.
+
+***
+
+![](http://res.cloudinary.com/ninaw/image/upload/v1530431924/arcade_game_8_qlfqsr.png)
+
+***
