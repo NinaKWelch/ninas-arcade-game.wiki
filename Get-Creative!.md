@@ -22,6 +22,7 @@
    * Display score 
 ***
 
+
 ## Game in action
 
 The goal of the game for the player is to collect 10 objects: a key, 3 gems and 6 hearts.
@@ -70,6 +71,7 @@ The player can reset the game anytime they want to.
 ***
 # Game Development
 
+
 ## 1. Preparation
 
 Create a new repository from the [original files](https://github.com/udacity/frontend-nanodegree-arcade-game) and and open `app.js`. Comment out everything related to the Enemy constructor function, but keep the event listener active.
@@ -116,6 +118,7 @@ We also need to add all the sprite images used in the game to the `Resources` ar
         'images/star.png'
     ]);
 ```
+
 
 ## 2. Character Selection
 
@@ -274,6 +277,7 @@ We also need to add the player render method to the `renderEntities()` function:
 
 There we have it. User can select a player by pressing 'enter' and the game is set.
 
+
 ## 3. Player Movement
 
 At the start of the game the player is positioned on the bottom middle block, but no `handleInput` method has yet been created to move the player. We can add this to the new `startGame()` function.
@@ -319,6 +323,7 @@ function resetGame() {
 ![](http://res.cloudinary.com/ninaw/image/upload/v1530033615/arcade_game_6_xzjeiq.png)
 
 ***
+
 
 ## 4. Collectables
 
@@ -374,6 +379,7 @@ var allHearts = [heart1, heart2, heart3, heart4, heart5, heart6];
 var allCollected = [];
 ```
 
+
 ## 5. The key
 
 On level one, player collects the key. The key will always be on the middle water block.
@@ -397,9 +403,12 @@ Now the key is rendered on the canvas when a player is selected.
 
 ***
 
+
 ## 5. Collected items
 
-Each time the player collects an item it will be added to the `allCollected[]` array. We will also render each collected item on the top of the canvas in order they are collected. To start setting this up, let's add a function:
+Each time the player collects an item it will be added to the `allCollected[]` array. We will also render each collected item on the top of the canvas in the order they are collected. 
+
+To start setting this up, let's add a function:
 
 ```
 function addToCollected(collectable) {
@@ -414,32 +423,40 @@ function addToCollected(collectable) {
 };
 ```
 
-We'll add some more code to this a bit later.
+We'll add some more code to this a bit later on. 
+
 
 ## 6. Collecting the key
 
-We have set up what happens to the collected items. Now we have to detect when this happens. 
+So far, we have set up what happens to the collected items. Now we have to detect when they are collected. 
 
-To do this, let's create a `checkCollisions()' function.
+To do this, let's create a `checkCollisions()' function and add our first collision detection statement. 
 
-But first, go to `engine.js` and add `checkCollisions()` to `update(dt)` function. This way `checkCollisions()` will run every time the canvas updates.
+Once the key is collected the player will move to level two, so we will also create `levelTwo()` function.
+
+```
+// Check interactions with player and other objects
+function checkCollisions() {
+    if (allCollected.length === 0 && key.x === player.x && key.y > (player.y - 50) && key.y < (player.y + 50)) {
+       // Add the key to collected array
+       addToCollected(key);
+       levelTwo();
+    };
+};
+
+// Start second level of the game
+function levelTwo() {
+
+};
+```
+
+`checkCollisions()` function needs to run each time the canvas is updated, so we will need to add it to the `update(dt)` function in `engine.js`.
 
 ```
     function update(dt) {
         updateEntities(dt);
         checkCollisions();
     }
-```
-
-Then, go back to `app.js` and add this code to the `checkCollisions()' function:
-
-```
-function checkCollisions() {
-    if (allCollected.length === 0 && key.x === player.x && key.y > (player.y - 50) && key.y < (player.y + 50)) {
-       // Add the key to collected array
-       addToCollected(key);
-    };
-};
 ```
 
 When all this is set the key will pop to the top when player collects it.
@@ -449,3 +466,4 @@ When all this is set the key will pop to the top when player collects it.
 ![](http://res.cloudinary.com/ninaw/image/upload/v1530431924/arcade_game_8_qlfqsr.png)
 
 ***
+
