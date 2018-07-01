@@ -430,9 +430,7 @@ We'll add some more code to this a bit later on.
 
 So far, we have set up what happens to the collected items. Now we have to detect when they are collected. 
 
-To do this, let's create a `checkCollisions()' function and add our first collision detection statement. 
-
-Once the key is collected the player will move to level two, so we will also create `levelTwo()` function.
+To do this, let's create `checkCollisions()` function and add our first collision detection statement. 
 
 ```
 // Check interactions with player and other objects
@@ -443,14 +441,51 @@ function checkCollisions() {
        levelTwo();
     };
 };
+```
+We'll also add `levelTwo()` function that renders the gems on the canvas, when the key is collected.
 
+```
 // Start second level of the game
 function levelTwo() {
+    // Render the gems on the canvas
+    allGems.forEach(function(gem) {
+        gem.x = Math.floor((Math.random() * 5) + 0) * 101;
+        gem.y = Math.floor((Math.random() * 2) + 1) * 83;
+    });
 
+    // Position gems on the blocks and move green and orange gems further down
+    blueGem.y += 53;
+    greenGem.y += 219;
+    orangeGem.y += 219;
 };
 ```
 
-`checkCollisions()` function needs to run each time the canvas is updated, so we will need to add it to the `update(dt)` function in `engine.js`.
+Gem coordinates are somewhat random:
+
+- blue gem will be somewhere on the stone block rows
+- green and orange gems will be somewhere on the grass blocks
+
+The green and orange gems maybe end up on the same block, so we'll have to move them if this happens. 
+
+```
+function checkCollisions() {
+    if (allCollected.length === 0 && key.x === player.x && key.y > (player.y - 50) && key.y < (player.y + 50)) {
+       // Add the key to collected array
+       addToCollected(key);
+       levelTwo();
+    };
+
+     // Move green and orange gems if they are in the same position
+    if (greenGem.y === orangeGem.y && greenGem.x === orangeGem.x) {
+        greenGem.x = 0;
+        orangeGem.x = 404;
+    };
+};
+```
+
+Lastly, add some changes to `engine.js`:
+  
+1. Add `checkCollisions()` to the `update(dt)` function so it runs each time the canvas is updated 
 
 ```
     function update(dt) {
@@ -459,11 +494,28 @@ function levelTwo() {
     }
 ```
 
-When all this is set the key will pop to the top when player collects it.
+2. Add the gems to `renderEntities()` function
+
+```
+        if (player.render) {
+            key.render();
+
+            if (allCollected[0] === key) {
+                allGems.forEach(function(gem) {
+                    gem.render();
+                });
+
+            };
+            // Player is always last on the render list
+            player.render();
+        };
+```
+
+When all this is set the key will pop to the top when player collects it and the gems will appear.
 
 ***
 
-![](http://res.cloudinary.com/ninaw/image/upload/v1530431924/arcade_game_8_qlfqsr.png)
+![](http://res.cloudinary.com/ninaw/image/upload/v1530436389/arcade_game_8_wekkpp.png)
 
 ***
 
