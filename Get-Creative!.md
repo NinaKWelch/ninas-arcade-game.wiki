@@ -726,7 +726,7 @@ All done!
 
 ***
 
-# 11. Scoreboards
+## 10. Scoreboards
 
 Let's create two scoreboards. 
 
@@ -834,9 +834,9 @@ function renderEntities() {
             };
 ```
 
-## Pop-ups
+## 11. Pop-ups
 
-Before we start introducing the enemies. Let's create the the pop-ups for:
+Let's create the popups for different game states: 
 
 1. Choosing a character
 2. Ending the game if player looses
@@ -845,7 +845,7 @@ Before we start introducing the enemies. Let's create the the pop-ups for:
 
 
 
-## 10. Enemies
+## 12. Enemies
 
 Now that we know what the player has to do to win the game, let's make it harder to win by introducing some enemies. 
 
