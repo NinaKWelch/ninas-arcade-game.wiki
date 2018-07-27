@@ -726,6 +726,146 @@ All done!
 
 ***
 
+## Scoreboards
+
+Let's create two scoreboards. 
+
+* One at the top, that is a background for the collectables.
+* One at the bottom, that shows the level the player is on and how many lives they have left.
+
+To show the lives, we need a variable:
+
+```
+var lives = 5; // At the beginning the player has 5 lives
+```
+
+Now we're ready to create a constructor function for the game stats. 
+
+```
+// Game stats constructor function
+var GameStats = function(x, y) {
+    this.x = x;
+    this.y = y;
+    this.level = 'Level ' + level;
+    this.life = 'Lives: ' + lives;
+    this.render = function() {
+        // Background color
+        ctx.fillStyle = 'rgba(255, 255, 255, 1)';
+        // Content box
+        ctx.fillRect(this.x, this.y, 505, 50);
+        // Font size and style
+        ctx.font = '18px Verdana';
+        // Font color
+        ctx.fillStyle = '#333';
+        // Level
+        ctx.fillText(this.level, this.x, (this.y + 20), 130);
+        // Lives
+        ctx.fillText(this.life, (this.x + 440), (this.y + 20), 60);
+    };
+};
+```
+
+And then the objects and properties
+
+```
+// Game stats objects
+var statsCollectables = new GameStats(0, 0); // Popup window
+var statsLevelOne = new GameStats(0, 586); // Level one stats
+var statsLevelTwo = new GameStats(0, 586); // Level two stats
+var statsLevelThree = new GameStats(0, 586); // Level three stats
+
+// Game stats object properties
+statsCollectables.level = ''; // no text
+statsCollectables.life = ''; // no text
+statsLevelTwo.level = 'Level 2';
+statsLevelThree.level = 'Level 3';
+```
+
+Finally, lets add the game stats objects to the `renderEntities()` function in `engine.js`.
+
+```
+function renderEntities() {
+    ...
+        if (player.render) {
+            // Player launching pad
+            star.render();
+
+            // Enemies
+            allEnemies.forEach(function(enemy) {
+                enemy.render();
+            });
+
+            // Background for collectables
+            statsCollectables.render();
+
+            // Collectables
+            allCollected.forEach(function(collectable) {
+                collectable.render();
+            });
+
+            // Render each level based on what has been collected
+            if (allCollected.length >= 4) {
+                // Instructions for level three
+                statsLevelThree.render();
+
+                // Hearts foe level three
+                allHearts.forEach(function(heart) {
+                    heart.render();
+                });
+            } else if (allCollected[0] === key) {
+                // Instructions for level two
+                statsLevelTwo.render();
+
+                // Gems for level two
+                allGems.forEach(function(gem) {
+                    gem.render();
+                });
+            } else if (allCollected.length === 0) {
+                // Instructions for level one
+                statsLevelOne.render();
+
+                // Key for level one
+                key.render();
+
+                // Rocks for level one
+                allRocks.forEach(function(rock) {
+                    rock.render();
+                });
+            };
+```
+
+## Pop-ups
+
+Before we start introducing the enemies. Let's create the the pop-ups for:
+
+1. Choosing a character
+2. Ending the game if player looses
+3. Showing the score if player wins
+
+
+## Scoreboard
+
+Let's also create a scoreboard that shows the level and lives the player has left. To show lives, we need a `lives` variable:
+
+```
+// At the beginning the player has 5 lives
+var lives = 5;
+
+```
+
+
+
+For canvas, these popups can be objects instead of modal windows.
+
+Let's create two popup constructor functions for the two type of pop up windows. 
+
+```
+
+```
+
+
+
+
 ## 10. Enemies
 
 Now that we know what the player has to do to win the game, let's make it harder to win by introducing some enemies. 
@@ -816,3 +956,15 @@ function checkCollisions() {
 ![](http://res.cloudinary.com/ninaw/image/upload/v1530445403/arcade_game_11_viipcw.png)
 
 ***
+
+
+## Lives
+
+The player has 5 lives. Each time player collides with a bug, they loose a life and move back to the starting point. 
+
+First, we need a variable for lives with a value of 5.
+
+```
+var lives = 5;
+
+```
