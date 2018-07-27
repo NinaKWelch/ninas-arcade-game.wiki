@@ -726,7 +726,7 @@ All done!
 
 ***
 
-## Scoreboards
+# 11. Scoreboards
 
 Let's create two scoreboards. 
 
@@ -841,27 +841,6 @@ Before we start introducing the enemies. Let's create the the pop-ups for:
 1. Choosing a character
 2. Ending the game if player looses
 3. Showing the score if player wins
-
-
-## Scoreboard
-
-Let's also create a scoreboard that shows the level and lives the player has left. To show lives, we need a `lives` variable:
-
-```
-// At the beginning the player has 5 lives
-var lives = 5;
-
-```
-
-
-
-For canvas, these popups can be objects instead of modal windows.
-
-Let's create two popup constructor functions for the two type of pop up windows. 
-
-```
-
-```
 
 
 
