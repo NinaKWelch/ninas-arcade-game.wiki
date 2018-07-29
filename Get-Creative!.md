@@ -957,10 +957,10 @@ body {
 This is how the popups will look.
 
 ***
-![](http://res.cloudinary.com/ninaw/image/upload/c_scale,w_410/v1532878792/arcade_game_13_elr42t.png)
-![](http://res.cloudinary.com/ninaw/image/upload/c_scale,w_410/v1532878796/arcade_game_14_yrpgqv.png)
-![](http://res.cloudinary.com/ninaw/image/upload/c_scale,w_410/v1532877792/arcade_game_15_qlu9po.png)
-![](http://res.cloudinary.com/ninaw/image/upload/c_scale,w_410/v1532877789/arcade_game_16_lhwl1h.png)
+![](http://res.cloudinary.com/ninaw/image/upload/c_scale,w_350/v1532878792/arcade_game_13_elr42t.png)
+![](http://res.cloudinary.com/ninaw/image/upload/c_scale,w_350/v1532878796/arcade_game_14_yrpgqv.png)
+![](http://res.cloudinary.com/ninaw/image/upload/c_scale,w_350/v1532878794/arcade_game_15_qg4kf0.png)
+![](http://res.cloudinary.com/ninaw/image/upload/c_scale,w_350/v1532878791/arcade_game_16_bsp9cj.png)
 ***
 
 TODO: Add the popups to app.js
