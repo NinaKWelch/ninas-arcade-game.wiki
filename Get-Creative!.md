@@ -230,11 +230,11 @@ selector.handleInput = function(keyCode) {
 
 Because the same keys are used for the player object, it is important to make sure that pressing 'enter' does not change the character once the game has started. 
 
-Now we have all the characters on the canvas and the user can move the selector left and right. Next, we need to create the `selectChar()` function that is run when a user presses the 'enter' key.
+Now we have all the characters on the canvas and the user can move the selector left and right. Next, we need to create the `startGame()` function that is run when a user presses the 'enter' key.
 
 ```
-// Select character at the start of the game
-function selectChar() {
+// Start playing the game, when player character has been chosen
+function startGame() {
 
     // Assign the chosen player character
     if (selector.x === 0) {
@@ -854,36 +854,35 @@ We can create these using HTML and CSS. Open `index.html` and add some divs with
 
 ```
 <body>
-    <div id="gameHowToPlayPopup" class="popup">
-        <h3>How to Play</h3>
-	<p>This game has three levels. Each level has items you need to collect.</p>
-	<p>You can't pass through rocks and you must avoid the bugs!</p>
-	<p>Things may move around randomly :)</p>
-	<button class="play-button" onclick="startGame()">Start Game</button>
-    </div>
+	<div id="gameHowToPlayPopup" class="popup">
+		<h3>How to Play</h3>
+		<p>This game has three levels. Each level has items you need to collect.</p>
+		<p>You can't pass through rocks and you must avoid the bugs!</p>
+		<p>Things may move around randomly :)</p>
+		<button class="select-btn">Start Game</button>
+	</div>
 
-    <div id="gameCharPopup" class="popup">
-        <h3>Choose a Player</h3>
-	<p>Use right <span class="controls">&#x25ba</span> and left <span class="controls">&#x25c4</span> arrow keys to select</p>
-	<p>Tap <span class="controls">Enter</span> to choose</p>
-    </div>
+	<div id="gameCharPopup" class="popup">
+		<h3>Choose a Player</h3>
+		<p>Use right <span class="controls">&#x25ba</span> and left <span class="controls">&#x25c4</span> arrow keys to select</p>
+		<p>Tap <span class="controls">Enter</span> to choose</p>
+	</div>
 
-    <div id="gameStartPopup" class="popup-top">
-        <p>Move player with <span class="controls">&#x25c4</span> <span class="controls">&#x25b2</span> 
-        <span class="controls">&#x25bc</span> and <span class="controls">&#x25ba</span> keys</p>
-    </div>
+	<div id="gameStartPopup" class="popup-top">
+		<p>Move player with <span class="controls">&#x25c4</span> <span class="controls">&#x25b2</span> <span class="controls">&#x25bc</span> and <span class="controls">&#x25ba</span> keys</p>
+	</div>
 
-    <div id="gameEndPopup" class="popup">
-        <h3>No More Lives!</h3>
-	<p>And you still have items to collect :(</p>
-	<button class="play-button" onclick="levelOne()">Start Again</button> <button class="play-button" onclick="startGame()">Change Player</button>
-    </div>
+	<div id="gameEndPopup" class="popup">
+		<h3>No More Lives!</h3>
+		<p>And you still have items to collect :(</p>
+		<button class="reset-btn">Start Again</button> <button class="select-btn">Change Player</button>
+	</div>
 
-    <div id="gameWinPopup" class="popup">
-        <h3>Gongrats, you won!</h3>
-	<p>Want to have another go?</p>
-	<button class="play-button" onclick="levelOne()">Play Again</button> <button class="play-button" onclick="startGame()">Change Player</button>
-    </div>
+	<div id="gameWinPopup" class="popup">
+		<h3>Gongrats, you won!</h3>
+		<p>Want to have another go?</p>
+		<button class="reset-btn">Play Again</button> <button class="select-btn">Change Player</button>
+	</div>
     ...
 </body>
 ```
@@ -935,7 +934,8 @@ body {
 	padding: 0 3px;
 }
 
-.play-button {
+.reset-btn,
+.select-btn {
 	background-color: green;
 	border: 1px solid light green;
 	border-radius: 10px;
@@ -954,6 +954,103 @@ body {
 }
 ```
 
+There are two type of buttons in the popups. One for starting a new game and another for selecting a new character. Let's create arrays for these buttons in `app.js`
+
+```
+const resetButton = [...document.querySelectorAll('.reset-btn')]; //array of 'restart game' buttons
+const selectButton = [...document.querySelectorAll('.select-btn')]; //array of 'select character' buttons
+```
+
+Now we can create event listeners for when these buttons are clicked. 
+
+```
+//event listener for start game buttons
+resetButton.forEach(function(button) {
+    button.addEventListener('click', resetGame);
+});
+
+//event listener for select character buttons
+selectButton.forEach(function(button) {
+    button.addEventListener('click', selectChar);
+});
+
+```
+The 'selectChar()` function has not yet been created, but before that, let's create the variables for the popups:
+
+```
+const howToPlayPopup = document.getElementById('gameHowToPlayPopup');
+const selectCharPopup = document.getElementById('gameCharPopup');
+const startGamePopup = document.getElementById('gameStartPopup');
+const endGamePopup = document.getElementById('gameEndPopup');
+const winGamePopup = document.getElementById('gameWinPopup');
+```
+
+Now we can create the `selectChar()` function that will run before all other functions. 
+
+If this is the first game and the player clicks on the `start game` button in `how to play` popup, the instructions will be removed and `choose a character` popup will be shown. 
+
+If this is a repeat game and the player wants to choose another character, the `selectChar` function will first remove the current player. Once the current player is removed the `renderEntities()` function in `engine.js` will take effect, and character selection will be shown.
+
+```
+// Select the player character
+function selectChar() {
+
+    // Remove the current player character, if 'change player' button has been clicked
+    player.render = null;
+
+    // Remove 'how to play' instructions, if 'start game' button has been clicked
+    howToPlayPopup.style.display = 'none';
+
+    // Show 'select a player' instructions
+    selectCharPopup.style.display = 'initial';
+
+};
+```
+
+We also need to remove `how to play` popup if player chooses a character instead of clicking on the `Start Game` button. This can be done within the startGame() function.
+
+```
+function startGame() {
+    howToPlayPopup.style.display = 'none';
+    ...
+}
+```
+
+Once the character has been selected and the player is on the first level of the game, we want to remove `choose a player` popup and show instructions on how to move the player. This instructions popup will only show for 3 seconds.
+
+```
+function levelOne() {
+
+    // Remove 'select a player' instructions
+    selectCharPopup.style.display = 'none';
+
+    // Show 'start the game' instructions
+    startGamePopup.style.display = 'initial';
+
+    // Close 'start the game' instructions after 3 sec
+    setTimeout(function() {
+        startGamePopup.style.display = 'none';
+    }, 3000);
+    ...
+}
+```
+
+Finally, let's remove the alerts and add `You won` and `No More Lives` popups to `winGame()` and `endGame()` functions.
+
+```
+// Player wins the game
+function winGame() {
+    // Show 'You won' popup
+    document.getElementById('gameWinPopup').setAttribute('style', 'display: initial;');
+};
+
+// End the game
+function endGame() {
+    // Show 'No lives' popup
+    document.getElementById('gameEndPopup').setAttribute('style', 'display: initial;');
+};
+```
+
 This is how the popups will look.
 
 ***
@@ -962,8 +1059,6 @@ This is how the popups will look.
 ![](http://res.cloudinary.com/ninaw/image/upload/c_scale,w_280/v1532878794/arcade_game_15_qg4kf0.png)
 ![](http://res.cloudinary.com/ninaw/image/upload/c_scale,w_280/v1532878791/arcade_game_16_bsp9cj.png)
 ***
-
-TODO: Add the popups to app.js
 
 ## 12. Enemies
 
