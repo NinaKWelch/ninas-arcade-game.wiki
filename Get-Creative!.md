@@ -1041,13 +1041,13 @@ Finally, let's remove the alerts and add `You won` and `No More Lives` popups to
 // Player wins the game
 function winGame() {
     // Show 'You won' popup
-    document.getElementById('gameWinPopup').setAttribute('style', 'display: initial;');
+    winGamePopup.style.display = 'initial';
 };
 
 // End the game
 function endGame() {
     // Show 'No lives' popup
-    document.getElementById('gameEndPopup').setAttribute('style', 'display: initial;');
+    endGamePopup.style.display = 'initial';
 };
 ```
 
