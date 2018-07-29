@@ -739,6 +739,12 @@ To show the lives, we need a variable:
 var lives = 5; // At the beginning the player has 5 lives
 ```
 
+Also, lets extend the canvas height in `engine.js`, so we can place the game stats under the game board.
+
+```
+    canvas.height = 636;
+```
+
 Now we're ready to create a constructor function for the game stats. 
 
 ```
@@ -836,14 +842,128 @@ function renderEntities() {
 
 ## 11. Pop-ups
 
-Let's create the popups for different game states: 
+The popups for different game states are:
 
-1. Choosing a character
-2. Ending the game if player looses
-3. Showing the score if player wins
+1. 'How to play' instructions
+2. 'Choose a player' instructions
+2. 'How to move player' instructions
+3. 'No more lives' if player looses
+4. 'Congratulations' if player wins
 
+We can create these using HTML and CSS. Open `index.html` and add some divs with the content.
 
+```
+<body>
+    <div id="gameHowToPlayPopup" class="popup">
+        <h3>How to Play</h3>
+	<p>This game has three levels. Each level has items you need to collect.</p>
+	<p>You can't pass through rocks and you must avoid the bugs!</p>
+	<p>Things may move around randomly :)</p>
+	<button class="play-button" onclick="startGame()">Start Game</button>
+    </div>
 
+    <div id="gameCharPopup" class="popup">
+        <h3>Choose a Player</h3>
+	<p>Use right <span class="controls">&#x25ba</span> and left <span class="controls">&#x25c4</span> arrow keys to select</p>
+	<p>Tap <span class="controls">Enter</span> to choose</p>
+    </div>
+
+    <div id="gameStartPopup" class="popup-top">
+        <p>Move player with <span class="controls">&#x25c4</span> <span class="controls">&#x25b2</span> 
+        <span class="controls">&#x25bc</span> and <span class="controls">&#x25ba</span> keys</p>
+    </div>
+
+    <div id="gameEndPopup" class="popup">
+        <h3>No More Lives!</h3>
+	<p>And you still have items to collect :(</p>
+	<button class="play-button" onclick="levelOne()">Start Again</button> <button class="play-button" onclick="startGame()">Change Player</button>
+    </div>
+
+    <div id="gameWinPopup" class="popup">
+        <h3>Gongrats, you won!</h3>
+	<p>Want to have another go?</p>
+	<button class="play-button" onclick="levelOne()">Play Again</button> <button class="play-button" onclick="startGame()">Change Player</button>
+    </div>
+    ...
+</body>
+```
+
+Then we will need to make some changes to the `body` styles. We'll also add styling for the `popup` classes, that will have a heading, paragraph, a button and some unicode within a `span` tag. Paragraph styling is included in the `body` class.
+
+Only the `gameHowToPlayPopup` is visible at the outset.
+
+```
+body {
+	width: 505px;
+	margin: 0 auto;
+    margin-top: 25px;
+    text-align: center;
+	font-family: Verdana, sans-serif;
+    font-size: 16px;
+    color: #666;
+
+}
+
+.popup,
+.popup-top {
+	position: absolute;
+	box-sizing: border-box;
+	width: 365px;
+	border: 1px solid green;
+	border-radius: 10px;
+	box-shadow: 5px 5px 10px #999;
+	background-color: rgba(255, 255, 255, 0.9);
+}
+
+.popup {
+	margin: 118px 70px;
+	padding: 20px 10px;
+}
+
+.popup-top {
+	margin: -15px 70px;
+	padding: 0 10px;
+}
+
+.popup h3 {
+	color: green;
+}
+
+.controls {
+	border: 1px solid green;
+	border-radius: 5px;
+	padding: 0 3px;
+}
+
+.play-button {
+	background-color: green;
+	border: 1px solid light green;
+	border-radius: 10px;
+	box-shadow: 5px 5px 10px #999;
+	padding: 12px;
+	font-size: inherit;
+	font-weight: bold;
+	color: #fdfdfd;
+}
+
+#gameCharPopup,
+#gameStartPopup,
+#gameEndPopup,
+#gameWinPopup {
+	display: none;
+}
+```
+
+This is how the popups will look.
+
+***
+![](http://res.cloudinary.com/ninaw/image/upload/c_scale,w_420/v1532877791/arcade_game_13_ivi5u0.png)
+![](http://res.cloudinary.com/ninaw/image/upload/c_scale,w_420/v1532877779/arcade_game_14_kiix9k.png)
+![](http://res.cloudinary.com/ninaw/image/upload/c_scale,w_420/v1532877792/arcade_game_15_qlu9po.png)
+![](http://res.cloudinary.com/ninaw/image/upload/c_scale,w_420/v1532877789/arcade_game_16_lhwl1h.png)
+***
+
+TODO: Add the popups to app.js
 
 ## 12. Enemies
 
